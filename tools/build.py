@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw roadmap.json as a transit map (the fridge Beyond page's style) into index.html between the transit markers.
+"""Draw roadmap.json as a transit map (the fridge Beyond page's style) into page.html between the transit markers.
 Every line ends at the same interchange, drawn in the last column as one capsule."""
 import html, json, pathlib, re
 
@@ -64,7 +64,7 @@ for k, line in enumerate(lines):
             g += label(p["name"], 30 if k % 2 else -22, bool(k % 2))
         out.append(g + "</g>")
 svg = "".join(out) + "</svg>"
-page = root / "index.html"
+page = root / "page.html"
 text = page.read_text()
 new = re.sub(r"(<!-- transit:start -->).*?(<!-- transit:end -->)", lambda m: m.group(1) + svg + m.group(2), text, flags=re.S)
 assert "<!-- transit:start -->" in text, "transit markers missing"

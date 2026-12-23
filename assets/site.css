@@ -160,14 +160,41 @@ a { color: #ffcf7a; }
 .fr-skip:focus { top: 1rem; }
 
 /* Top bar: the face, the name, the chapters. */
-.fr-bar { position: fixed; z-index: 4; inset: 0 0 auto; display: flex; align-items: center; gap: 1.4rem; padding: .9rem clamp(1rem, 4vw, 2.5rem); transition: background .3s ease, box-shadow .3s ease; }
-.fr-bar.is-scrolled { background: rgba(4, 6, 15, .72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line-soft); }
-.fr .fr-brand, .fr .fr-brand:visited { display: inline-flex; align-items: center; gap: .55rem; color: #fff; font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; text-decoration: none; }
-.fr-brand img { width: 28px; height: 28px; }
-.fr-bar nav { display: flex; gap: 1.2rem; margin-left: auto; }
-.fr .fr-bar nav a, .fr .fr-bar nav a:visited { color: var(--muted); font-size: .92rem; font-weight: 650; text-decoration: none; }
-.fr .fr-bar nav a:hover { color: #fff; }
-@media (max-width: 640px) { .fr-bar nav { display: none; } }
+/* The top bar is Frown's own (owner 2026-12-23): floating dark "ghost" shapes with a bevel, no full-width strip. The
+   face and Frown; the address as Frown's pills (https, the site, the chapter you are in); a menu with the chapters and
+   Share. */
+.fr-bar { position: fixed; z-index: 6; inset: 0 0 auto; display: flex; align-items: center; gap: .6rem; padding: .7rem clamp(.7rem, 3vw, 2rem); pointer-events: none; }
+.fr-ghost { pointer-events: auto; display: inline-flex; align-items: center; height: 2.5rem; padding: 0 .55rem; border-radius: 13px;
+  background: rgba(18, 21, 32, .62); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), inset 0 -1px 0 rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .05), 0 8px 24px rgba(0, 0, 0, .35);
+  transition: background .3s ease; }
+.fr-bar.is-scrolled .fr-ghost { background: rgba(14, 16, 26, .82); }
+.fr .fr-brand, .fr .fr-brand:visited { gap: .5rem; padding-right: .8rem; color: #fff; font-weight: 800; font-size: 1.02rem; letter-spacing: -.02em; text-decoration: none; }
+.fr-brand img { width: 24px; height: 24px; }
+.fr .fr-address, .fr .fr-address:visited { flex: 0 1 auto; min-width: 0; gap: .3rem; margin: 0 auto; padding: 0 .4rem; text-decoration: none; }
+.fr-address .fr-pill { display: inline-flex; align-items: center; gap: .3rem; height: 1.6rem; padding: 0 .65rem; border-radius: 999px; font-size: .82rem; font-weight: 750; color: #07101f; white-space: nowrap; }
+.fr-address .fr-pill.is-site { font-weight: 850; }
+.fr-address .fr-pill.is-path { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.fr-menu-wrap { position: relative; padding: 0 .3rem; }
+.fr-menu-btn { display: grid; place-content: center; gap: 4px; width: 2.1rem; height: 2.1rem; border: 0; border-radius: 9px; background: transparent; cursor: pointer; }
+.fr-menu-btn span { display: block; width: 18px; height: 2px; border-radius: 2px; background: #e8ecfa; transition: transform .2s ease, opacity .2s ease; }
+.fr-menu-btn:hover, .fr-menu-btn:focus-visible { background: rgba(255, 255, 255, .08); }
+.fr-menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.fr-menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.fr-menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.fr-menu { position: absolute; right: 0; top: calc(100% + .5rem); min-width: 13rem; display: grid; padding: .4rem; border-radius: 14px;
+  background: rgba(14, 16, 26, .94); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 0 0 1px rgba(255, 255, 255, .06), 0 18px 50px rgba(0, 0, 0, .55); }
+.fr-menu[hidden] { display: none; }
+.fr .fr-menu a, .fr .fr-menu a:visited, .fr-share { display: flex; align-items: center; gap: .5rem; padding: .6rem .8rem; border: 0; border-radius: 9px; background: none; color: #dfe6fb; font: 650 .95rem/1.2 inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.fr .fr-menu a:hover, .fr .fr-menu a:focus-visible, .fr-share:hover, .fr-share:focus-visible { background: rgba(255, 255, 255, .08); color: #fff; }
+.fr .fr-menu a.is-here { color: #ffd166; }
+.fr-share { margin-top: .3rem; border-top: 1px solid rgba(255, 255, 255, .08); border-radius: 0 0 9px 9px; color: #ffd166; }
+@media (max-width: 640px) {
+  .fr .fr-brand { padding-right: .55rem; font-size: 0; gap: 0; }
+  .fr-address .fr-pill.is-https { padding: 0 .45rem; font-size: 0; gap: 0; }
+  .fr-address .fr-pill { font-size: .78rem; padding: 0 .55rem; }
+}
 
 /* The horizon is a sunrise, and the sun is Frown's face. */
 .fr-horizon { background: radial-gradient(ellipse at 50% 0, rgba(255, 214, 150, .85) 0 1px, rgba(255, 170, 80, .35) 2px, transparent 18%), radial-gradient(ellipse at 50% 8%, #8a5a3c 0, #3a2a3e 18%, #141a36 48%, #060a1a 72%); box-shadow: 0 -1px 16px rgba(255, 200, 130, .9), 0 -5px 60px rgba(255, 150, 60, .35); }
@@ -356,3 +383,13 @@ a { color: #ffcf7a; }
 .fr-frownlines li { color: #c9d1ea; line-height: 1.45; }
 .fr-frownlines b { color: #fff; font-weight: 750; }
 .fr-frownlines em { font-style: normal; color: #ffd60a; }
+
+/* Close-ups (owner 2026-12-23): each chapter shows the feature it talks about, cropped and zoomed, flying in from its
+   side, instead of a full-window screenshot. Small crops are shown larger; all keep their own proportions. */
+.fr-peek.fr-zoom { display: grid; place-items: center; width: auto; margin: 0; padding: 0 clamp(1rem, 3vw, 2.5rem); }
+.is-shot-right .fr-peek.fr-zoom, .is-shot-left .fr-peek.fr-zoom { width: auto; margin: 0; justify-self: stretch; transform: translate3d(var(--shift), 0, 0); }
+.fr .fr-peek.fr-zoom img { width: 100%; height: auto; border-radius: 16px; image-rendering: auto;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .1), 0 0 80px color-mix(in srgb, var(--accent) 22%, transparent); }
+.fr .fr-peek.fr-zoom img.fr-zoom-small { width: min(100%, 560px); border-radius: 22px; }
+.fr-app-intro { max-width: 34rem; }
+.fr-address .fr-pill[hidden] { display: none; }

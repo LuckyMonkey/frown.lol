@@ -91,9 +91,23 @@
   });
   const reveal = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); }), { threshold: .15 });
   chapters.forEach(c => reveal.observe(c));
+  // The bar's path pill names the chapter on screen, as Frown's address shows the path.
+  const pathPill = root.querySelector('[data-fr-path]');
+  const menuLinks = [...root.querySelectorAll('[data-fr-menu] a[data-path]')];
+  const showPath = id => {
+    const link = menuLinks.find(a => a.getAttribute('href') === '#' + id);
+    menuLinks.forEach(a => a.classList.toggle('is-here', a === link));
+    if (!pathPill) return;
+    pathPill.hidden = !link;
+    if (link) pathPill.textContent = '/' + link.dataset.path;
+  };
   const current = new IntersectionObserver(entries => entries.forEach(e => {
-    if (e.isIntersecting) dots.forEach((d, i) => d.classList.toggle('is-current', chapters[i] === e.target));
+    if (!e.isIntersecting) return;
+    dots.forEach((d, i) => d.classList.toggle('is-current', chapters[i] === e.target));
+    showPath(e.target.id);
   }), { rootMargin: '-45% 0px -45% 0px' });
+  const top = root.querySelector('#top');
+  if (top) new IntersectionObserver(es => { if (es[0].isIntersecting) showPath(''); }, { rootMargin: '-45% 0px -45% 0px' }).observe(top);
   chapters.forEach(c => current.observe(c));
 
   addEventListener('resize', resize, { passive: true });
@@ -109,6 +123,26 @@
   const barState = () => bar?.classList.toggle('is-scrolled', scrollY > 40);
   addEventListener('scroll', barState, { passive: true });
   barState();
+  // The menu: the chapters and Share. Closes on a choice, Escape or a click elsewhere.
+  const menuBtn = root.querySelector('[data-fr-menu-btn]'), menu = root.querySelector('[data-fr-menu]');
+  const setMenu = open => { if (!menu) return; menu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); };
+  menuBtn?.addEventListener('click', e => { e.stopPropagation(); setMenu(menu.hidden); });
+  menu?.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', e => { if (menu && !menu.hidden && !e.target.closest('.fr-menu-wrap')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+  const share = root.querySelector('[data-fr-share]'), shareLabel = root.querySelector('[data-fr-share-label]');
+  share?.addEventListener('click', async () => {
+    const data = { title: 'Frown', text: 'Bloat makes us frown.', url: 'https://frown.lol/' };
+    try {
+      if (navigator.share) { await navigator.share(data); setMenu(false); return; }
+      await navigator.clipboard.writeText(data.url);
+      shareLabel.textContent = 'Link copied';
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      shareLabel.textContent = 'frown.lol';
+    }
+    setTimeout(() => { shareLabel.textContent = 'Share this page'; }, 2200);
+  });
   // CSS animations only run while their section is on screen.
   const live = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('is-live', e.isIntersecting)));
   root.querySelectorAll('[data-fr-live]').forEach(el => live.observe(el));
@@ -230,7 +264,7 @@
     drawGlobe(s.g, r, r, r * .86, .55, makeShade(r * .86));
   };
 
-  Promise.all([load('assets/art/earth.jpg?v=1'), Promise.resolve(null), load('assets/icons/frown.svg')]).then(([map, clouds, f]) => {
+  Promise.all([load('assets/art/earth-web.webp'), Promise.resolve(null), load('assets/icons/frown.svg')]).then(([map, clouds, f]) => {
     if (!map) return;
     face = f;
     tex = makeTexture(map, clouds, Math.min(1100, Math.max(host ? host.clientWidth : 0, still ? still.clientWidth : 0) * Math.min(devicePixelRatio || 1, 2)));
