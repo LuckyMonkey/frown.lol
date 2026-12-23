@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://frown.lol/assets/og.jpg?v=3">
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 </head>
 <body>
 <div class="fr" data-fr>
@@ -50,7 +50,6 @@
         <h1>Frown<br>at bloat.</h1>
         <p class="fr-intro">A web browser for Linux, written in C. It stays small, keeps ads in a drawer, and grows a JavaScript engine of its own.</p>
         <ul class="fr-hero-apps">
-          <li><a href="#frown" style="--accent: #ffd60a">What makes us frown</a></li>
           <li><a href="#fr-browser">The browser</a></li>
           <li><a href="#fr-look" style="--accent: #ffd66b">The look</a></li>
           <li><a href="#fr-v9" style="--accent: #b79bff">V9</a></li>
@@ -62,19 +61,6 @@
     <p class="fr-scroll-cue" data-fr-scroll-cue>Scroll <span>↓</span></p>
   </section>
 
-  <section class="fr-frowns" id="frown" data-fr-chapter style="--accent: #ffd60a" aria-labelledby="fr-frowns-title">
-    <p class="fr-kicker">Want to know</p>
-    <h2 id="fr-frowns-title">What makes us frown?</h2>
-    <ul class="fr-frown-list">
-      <li><b><em>Bloat</em> makes us frown.</b><span>Frown uses about half of Chrome's memory with one page open, and puts away the sites you are not using.</span></li>
-      <li><b><em>Telemetry</em> makes us frown.</b><span>Frown sends nothing about you anywhere. No usage data, no silent uploads.</span></li>
-      <li><b><em>Ads</em> make us frown.</b><span>The Ad Drawer blocks them, and shows you exactly what it hid.</span></li>
-      <li><b><em>Tracking</em> makes us frown.</b><span>Known tracker lists are blocked, and Copy Clean Link strips the tracking tags off a link before you share it.</span></li>
-      <li><b><em>A hundred tabs</em> make us frown.</b><span>Your sites live as apps on a plate. The idle ones cost almost nothing until you come back.</span></li>
-      <li><b><em>Losing your place</em> makes us frown.</b><span>A crash loses at most a couple of seconds. Frown opens where you were.</span></li>
-    </ul>
-  </section>
-
   <section class="fr-app is-shot-right" id="fr-browser" data-fr-chapter style="--accent: #ffb45c" aria-labelledby="fr-browser-title">
     <div class="fr-app-stage">
       <figure class="fr-peek is-window" data-fr-peek>
@@ -84,6 +70,12 @@
         <p class="fr-kicker">A browser · C and GTK <span class="fr-status">Not released yet</span></p>
         <h2 id="fr-browser-title"><span class="fr-app-name">Frown</span> Small on purpose.</h2>
         <p class="fr-app-intro">Made first for an old laptop with 4 GB of memory. Your sites live as apps on a plate instead of a row of tabs, and the ones you are not using are put away, so they cost almost nothing until you come back.</p>
+        <ul class="fr-frownlines" aria-label="What makes us frown">
+          <li><b><em>Bloat</em> makes us frown.</b> About half of Chrome's memory with one page open.</li>
+          <li><b><em>Ads</em> make us frown.</b> The Ad Drawer blocks them and shows you what it hid.</li>
+          <li><b><em>Tracking</em> makes us frown.</b> Tracker lists are blocked; Copy Clean Link strips the tags off a link.</li>
+          <li><b><em>Telemetry</em> makes us frown.</b> Frown sends nothing about you anywhere.</li>
+        </ul>
         <dl class="fr-facts">
           <div><dt>Runs on</dt><dd>Linux, as a GTK app</dd></div>
           <div><dt>Pages</dt><dd>Drawn by WebKit, the engine behind Safari</dd></div>
@@ -123,6 +115,10 @@
         <p class="fr-kicker">The look · Ghost chrome <span class="fr-status">Used every day</span></p>
         <h2 id="fr-look-title"><span class="fr-app-name">Frown</span> Gets out of the way.</h2>
         <p class="fr-app-intro">The page fills the window. Each control floats in its own small dark shape; scroll down and they fade and let your clicks through to the page, reach for the top edge and they come back. Prefer a toolbar that stays put? Pin it.</p>
+        <ul class="fr-frownlines" aria-label="What makes us frown">
+          <li><b><em>A hundred tabs</em> make us frown.</b> Your sites are apps on a plate; the idle ones cost almost nothing.</li>
+          <li><b><em>Losing your place</em> makes us frown.</b> Apps come back where you were, and a crash loses a couple of seconds at most.</li>
+        </ul>
         <dl class="fr-facts">
           <div><dt>Address</dt><dd>A pill for each part: https, each subdomain, the site in bold, the path, each setting. Click one to change only that part</dd></div>
           <div><dt>Loading</dt><dd>A band across the top and a little pixel meter, no spinner</dd></div>
