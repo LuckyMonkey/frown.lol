@@ -13,14 +13,14 @@
 <meta property="og:url" content="https://frown.lol/">
 <meta property="og:title" content="Frown at bloat.">
 <meta property="og:description" content="A small browser for Linux, written in C, with a JavaScript engine of its own growing inside.">
-<meta property="og:image" content="https://frown.lol/assets/og.jpg?v=2">
+<meta property="og:image" content="https://frown.lol/assets/og.jpg?v=3">
 <meta property="og:image:alt" content="Frown at bloat: the Earth, with the Frown face in orbit around it">
 <meta property="og:site_name" content="frown.lol">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://frown.lol/assets/og.jpg?v=2">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<meta name="twitter:image" content="https://frown.lol/assets/og.jpg?v=3">
+<link rel="stylesheet" href="assets/site.css?v=6">
 </head>
 <body>
 <div class="fr" data-fr>
@@ -41,6 +41,8 @@
 
   <main>
   <section class="fr-hero" id="top">
+    <div class="fr-globe" aria-hidden="true"></div>
+    <canvas class="fr-globe-canvas" data-fr-globe aria-hidden="true"></canvas>
     <div class="fr-hero-grid">
       <div class="fr-hero-copy">
         <p class="fr-kicker">frown.lol</p>
@@ -53,9 +55,6 @@
           <li><a href="#fr-objects" style="--accent: #5ccfe6">What's next</a></li>
           <li><a href="#fr-numbers" style="--accent: #8fd3ff">The numbers</a></li>
         </ul>
-      </div>
-      <div class="fr-globe" aria-hidden="true">
-        <canvas class="fr-globe-canvas" data-fr-globe></canvas>
       </div>
     </div>
     <p class="fr-scroll-cue" data-fr-scroll-cue>Scroll <span>↓</span></p>
@@ -323,6 +322,6 @@
   </footer>
   <nav class="fr-progress" data-fr-progress aria-label="Chapters"></nav>
 </div>
-<script src="assets/site.js?v=4" defer></script>
+<script src="assets/site.js?v=6" defer></script>
 </body>
 </html>

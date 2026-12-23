@@ -117,7 +117,7 @@
 })();
 
 // The Earth, turning, with Frown in orbit: one canvas, drawn only while the hero is on screen,
-// at most 30 times a second. The globe is the flat map wrapped column by column onto a sphere.
+// at most 30 times a second. The globe is the flat map (tools/earth.py) wrapped column by column onto a sphere.
 (() => {
   const host = document.querySelector('.fr-globe');
   const canvas = document.querySelector('[data-fr-globe]');
@@ -125,8 +125,8 @@
   if (!canvas && !still) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const load = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
-  const TILT = -12 * Math.PI / 180, PERIOD = 14000, TURN = 40000;
-  let tex = null, face = null, layers = null, onScreen = true, frame = 0, last = 0;
+  const TILT = 18 * Math.PI / 180, PERIOD = 13000, TURN = 40000, born = performance.now();
+  let tex = null, face = null, layers = null, geo = null, onScreen = true, frame = 0, last = 0;
 
   // The map, its rows bent so the poles squeeze like on a ball, twice side by side so it wraps.
   const makeTexture = (map, clouds, d) => {
@@ -188,13 +188,21 @@
   };
   const paint = now => {
     frame = 0;
-    const s = size(canvas); if (!s) return;
-    const { g, w, h, dpr } = s, gsz = w / 2, r = gsz / 2, cx = w / 2, cy = h / 2;
+    const s = size(canvas); if (!s || !host) return;
+    const { g, w, h } = s;
+    // Where the Earth sits: .fr-globe's box, measured against the canvas (again only when the size changes).
+    if (!geo || geo.w !== w || geo.h !== h) {
+      const c = canvas.getBoundingClientRect(), b = host.getBoundingClientRect();
+      geo = { w, h, cx: b.left - c.left + b.width / 2, cy: b.top - c.top + b.height / 2, gsz: b.width };
+    }
+    const { cx, cy, gsz } = geo, r = gsz / 2;
     if (!layers || layers.r !== r) layers = { r, shade: makeShade(r) };
-    const a = reduced ? .9 : (now % PERIOD) / PERIOD * Math.PI * 2;
-    const ox = Math.sin(a) * gsz * .82, oy = Math.cos(a) * gsz * .14;
+    // Starts (and, with reduced motion, stays) at the lower left, the side of the orbit the page shows.
+    const a = reduced ? -1.05 : ((now - born) % PERIOD) / PERIOD * Math.PI * 2 - 1.05;
+    const RX = gsz * .64, RY = gsz * .11;
+    const ox = Math.sin(a) * RX, oy = Math.cos(a) * RY;
     const px = cx + ox * Math.cos(TILT) - oy * Math.sin(TILT), py = cy + ox * Math.sin(TILT) + oy * Math.cos(TILT);
-    const fs = gsz * .24 * (.95 + .17 * Math.cos(a)), front = Math.cos(a) > 0;
+    const fs = Math.max(56, Math.min(gsz * .17, 132)) * (.95 + .17 * Math.cos(a)), front = Math.cos(a) > 0;
     const dot = () => {
       const halo = g.createRadialGradient(px, py, fs * .3, px, py, fs * .85);
       halo.addColorStop(0, 'rgba(255,190,80,.55)'); halo.addColorStop(1, 'rgba(255,190,80,0)');
@@ -202,10 +210,10 @@
       g.drawImage(face, px - fs / 2, py - fs / 2, fs, fs);
     };
     g.clearRect(0, 0, w, h);
-    ring(g, cx, cy, gsz * .82, gsz * .14, false);
+    ring(g, cx, cy, RX, RY, false);
     if (!front && face) dot();
     drawGlobe(g, cx, cy, r, reduced ? .3 : now / TURN, layers.shade);
-    ring(g, cx, cy, gsz * .82, gsz * .14, true);
+    ring(g, cx, cy, RX, RY, true);
     if (front && face) dot();
     if (!reduced) schedule();
   };
@@ -219,10 +227,10 @@
     drawGlobe(s.g, r, r, r * .86, .55, makeShade(r * .86));
   };
 
-  Promise.all([load('assets/art/earth-map.svg'), load('assets/art/clouds.svg'), load('assets/icons/frown.svg')]).then(([map, clouds, f]) => {
+  Promise.all([load('assets/art/earth.jpg?v=1'), Promise.resolve(null), load('assets/icons/frown.svg')]).then(([map, clouds, f]) => {
     if (!map) return;
     face = f;
-    tex = makeTexture(map, clouds, Math.min(900, Math.max(canvas ? canvas.clientWidth : 0, still ? still.clientWidth : 0) * Math.min(devicePixelRatio || 1, 2)));
+    tex = makeTexture(map, clouds, Math.min(1100, Math.max(host ? host.clientWidth : 0, still ? still.clientWidth : 0) * Math.min(devicePixelRatio || 1, 2)));
     if (canvas) {
       host?.classList.add('is-drawn');
       new IntersectionObserver(es => { onScreen = es[0].isIntersecting; schedule(); }).observe(canvas);
@@ -231,6 +239,6 @@
     }
     paintStill();
     let lastW = innerWidth;
-    addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; layers = null; paintStill(); if (canvas) paint(performance.now()); }, { passive: true });
+    addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; layers = null; geo = null; paintStill(); if (canvas) paint(performance.now()); }, { passive: true });
   });
 })();
