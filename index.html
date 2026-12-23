@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frown — a small browser for Linux, written in C</title>
+<meta name="description" content="Frown is a web browser for Linux written in C. It stays small, keeps ads in a drawer, and grows V9, a JavaScript engine of its own.">
+<meta name="theme-color" content="#04060f">
+<link rel="icon" href="assets/icons/frown.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://frown.lol/">
+<meta property="og:title" content="Frown">
+<meta property="og:description" content="A small browser for Linux, written in C, with a JavaScript engine of its own growing inside.">
+<meta property="og:image" content="https://frown.lol/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="fr" data-fr>
+  <a class="fr-skip" href="#fr-browser">Skip to the browser</a>
+  <canvas class="fr-stars" data-fr-stars aria-hidden="true"></canvas>
+
+  <header class="fr-bar" data-fr-bar>
+    <a class="fr-brand" href="#top"><img src="assets/icons/frown.svg" alt="" width="28" height="28">Frown</a>
+    <nav aria-label="Sections">
+      <a href="#fr-browser">The browser</a>
+      <a href="#fr-v9">V9</a>
+      <a href="#fr-numbers">Numbers</a>
+      <a href="#fr-roadmap">Roadmap</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="fr-hero" id="top">
+    <div class="fr-hero-copy">
+      <p class="fr-kicker">frown.lol</p>
+      <h1>Frown<br>at bloat.</h1>
+      <p class="fr-intro">A web browser for Linux, written in C. It stays small, keeps ads in a drawer, and grows a JavaScript engine of its own.</p>
+      <ul class="fr-hero-apps">
+        <li><a href="#fr-browser">The browser</a></li>
+        <li><a href="#fr-v9" style="--accent: #b79bff">V9</a></li>
+        <li><a href="#fr-numbers" style="--accent: #8fd3ff">The numbers</a></li>
+      </ul>
+    </div>
+    <img class="fr-sun" src="assets/icons/frown.svg" alt="" width="256" height="256">
+    <div class="fr-horizon" aria-hidden="true"></div>
+    <p class="fr-scroll-cue" data-fr-scroll-cue>Scroll <span>↓</span></p>
+  </section>
+
+  <section class="fr-app is-shot-right" id="fr-browser" data-fr-chapter style="--accent: #ffb45c" aria-labelledby="fr-browser-title">
+    <div class="fr-app-stage">
+      <figure class="fr-peek is-window" data-fr-peek>
+        <img src="assets/shots/frown-page.webp" width="1280" height="800" alt="Frown showing a Wikipedia article, the address split into https, site and path pills" decoding="async">
+      </figure>
+      <div class="fr-app-copy">
+        <p class="fr-kicker">A browser · C and GTK <span class="fr-status">Not released yet</span></p>
+        <h2 id="fr-browser-title"><span class="fr-app-name">Frown</span> Small on purpose.</h2>
+        <p class="fr-app-intro">Made first for an old laptop with 4 GB of memory. Your sites live as apps on a plate instead of a row of tabs, and the ones you are not using are put away, so they cost almost nothing until you come back.</p>
+        <dl class="fr-facts">
+          <div><dt>Runs on</dt><dd>Linux, as a GTK app</dd></div>
+          <div><dt>Pages</dt><dd>Drawn by WebKit, the engine behind Safari</dd></div>
+          <div><dt>The address</dt><dd>Split into colour pills: the security, the site, the path</dd></div>
+          <div><dt>Ads</dt><dd>The Ad Drawer: a real blocker that shows you what it hid</dd></div>
+          <div><dt>Memory</dt><dd>About half of Chrome's with one page open</dd></div>
+        </dl>
+        <details class="fr-more">
+          <summary>More about Frown</summary>
+          <div class="fr-more-body">
+            <ul class="fr-features">
+              <li>Apps, not tabs: a plate of saved sites; idle ones are discarded and come back where you left them</li>
+              <li>URL pills: click one part of the address to change just that part</li>
+              <li>A history library with days, apps and search; private windows record nothing</li>
+              <li>The Ad Drawer: the hidden elements and blocked requests, with "show anyway" and "always allow this site"</li>
+              <li>A crash-safe session: a crash loses at most a couple of seconds</li>
+              <li>F1 shows every shortcut; Ctrl+, opens one settings page</li>
+              <li>A headless mode for scripts: a page in, a screenshot or the page's HTML out</li>
+              <li>Your fridge bookmarks and homepage, kept in step</li>
+            </ul>
+            <dl class="fr-more-details">
+              <div><dt>Built with</dt><dd>C11, GTK 3 and WebKitGTK</dd></div>
+              <div><dt>Default browser</dt><dd>Only if you click the button; it never asks on its own</dd></div>
+            </dl>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="fr-app is-shot-left" id="fr-v9" data-fr-chapter style="--accent: #b79bff" aria-labelledby="fr-v9-title">
+    <div class="fr-app-stage">
+      <figure class="fr-peek is-window" data-fr-peek>
+        <img src="assets/shots/frown-v9.webp" width="1280" height="900" alt="The V9 Console in Frown: a JavaScript program with classes and template strings, and its output" loading="lazy" decoding="async">
+      </figure>
+      <div class="fr-app-copy">
+        <p class="fr-kicker">A JavaScript engine · WebAssembly <span class="fr-status">Growing packet by packet</span></p>
+        <h2 id="fr-v9-title"><span class="fr-app-name">V9</span> JavaScript, our own way.</h2>
+        <p class="fr-app-intro">Inside Frown we are building V9, a JavaScript engine compiled to WebAssembly. Each script runs in a sealed sandbox with no files, no network and firm limits. It does not run real web pages yet: that is the stop the whole roadmap is heading for.</p>
+        <dl class="fr-facts">
+          <div><dt>Passes</dt><dd>14,456 of the 34,549 official Test262 tests</dd></div>
+          <div><dt>Knows</dt><dd>Classes, closures, Proxy, Map and Set, regular expressions, dates</dd></div>
+          <div><dt>Being built</dt><dd>Generators, then async and await</dd></div>
+          <div><dt>Sandbox</dt><dd>Runs only what it is handed; a runaway loop ends in an error, not a hang</dd></div>
+          <div><dt>Try it</dt><dd>The V9 Console, at frown://v9/ inside Frown</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="fr-numbers" id="fr-numbers" data-fr-chapter style="--accent: #8fd3ff" aria-labelledby="fr-numbers-title">
+    <div class="fr-section-intro">
+      <p class="fr-kicker">Measured, not promised</p>
+      <h2 id="fr-numbers-title">Honest numbers.</h2>
+      <p>Frown wins on memory. Chrome starts sooner and runs JavaScript faster. Here are both.</p>
+    </div>
+    <ul class="fr-charts">
+      <li class="fr-chart">
+        <h3>Memory, one page</h3>
+        <p class="fr-unit">MiB · lower is better</p>
+        <dl class="fr-bars">
+          <div class="is-frown"><dt>Frown</dt><dd><span class="fr-bar-track"><span class="fr-bar-fill" style="--w: 41.7%"></span></span></dd><dd class="fr-val">200</dd></div>
+          <div><dt>Chrome</dt><dd><span class="fr-bar-track"><span class="fr-bar-fill" style="--w: 81%"></span></span></dd><dd class="fr-val">389</dd></div>
+          <div><dt>Firefox</dt><dd><span class="fr-bar-track"><span class="fr-bar-fill" style="--w: 100%"></span></span></dd><dd class="fr-val">480</dd></div>
+        </dl>
+        <p class="fr-verdict">About half of Chrome's.</p>
+      </li>
+      <li class="fr-chart">
+        <h3>Memory, three pages</h3>
+        <p class="fr-unit">MiB · lower is better</p>
+        <dl class="fr-bars">
+          <div class="is-frown"><dt>Frown</dt><dd><span class="fr-bar-track"><span class="fr-bar-fill" style="--w: 50.8%"></span></span></dd><dd class="fr-val">271</dd></div>
+          <div><dt>Chrome</dt><dd><span class="fr-bar-track"><span class="fr-bar-fill" style="--w: 89.9%"></span></span></dd><dd class="fr-val">479</dd></div>
+          <div><dt>Firefox</dt><dd><span class="fr-bar-track"><span class="fr-bar-fill" style="--w: 100%"></span></span></dd><dd class="fr-val">533</dd></div>
+        </dl>
+        <p class="fr-verdict">Still the smallest as pages add up.</p>
+      </li>
+      <li class="fr-chart">
+        <h3>Cold start</h3>
+        <p class="fr-unit">ms from launch to a loaded page · lower is better</p>
+        <dl class="fr-bars">
+          <div class="is-frown"><dt>Frown</dt><dd><span class="fr-bar-track"><span class="fr-bar-fill" style="--w: 26.5%"></span></span></dd><dd class="fr-val">291</dd></div>
+          <div><dt>Chrome</dt><dd><span class="fr-bar-track"><span class="fr-bar-fill" style="--w: 16.4%"></span></span></dd><dd class="fr-val">180</dd></div>
+          <div><dt>Firefox</dt><dd><span class="fr-bar-track"><span class="fr-bar-fill" style="--w: 100%"></span></span></dd><dd class="fr-val">1,097</dd></div>
+        </dl>
+        <p class="fr-verdict">Chrome is quicker; Firefox takes over a second.</p>
+      </li>
+      <li class="fr-chart">
+        <h3>JavaScript speed</h3>
+        <p class="fr-unit">JetStream subset score · higher is better</p>
+        <dl class="fr-bars">
+          <div class="is-frown"><dt>Frown</dt><dd><span class="fr-bar-track"><span class="fr-bar-fill" style="--w: 63.3%"></span></span></dd><dd class="fr-val">283</dd></div>
+          <div><dt>Chrome</dt><dd><span class="fr-bar-track"><span class="fr-bar-fill" style="--w: 100%"></span></span></dd><dd class="fr-val">447</dd></div>
+          <div><dt>Firefox</dt><dd><span class="fr-bar-track"><span class="fr-bar-fill" style="--w: 66%"></span></span></dd><dd class="fr-val">295</dd></div>
+        </dl>
+        <p class="fr-verdict">Not a win: Chrome leads, Frown is level with Firefox.</p>
+      </li>
+    </ul>
+    <p class="fr-footnote">Measured on 12 December 2026 on one Linux virtual machine, same pages for all three: Frown set up as on a 4 GB laptop, Chrome 159 with the GPU off, Firefox 162 with software rendering. Memory is PSS, which counts shared memory once. Each figure comes from 5 to 8 runs; the JavaScript score is a 37-test subset of JetStream.</p>
+  </section>
+
+  <section class="fr-roadmap-section" id="fr-roadmap" data-fr-chapter aria-labelledby="fr-roadmap-title">
+    <div class="fr-section-intro">
+      <p class="fr-kicker">The roadmap</p>
+      <h2 id="fr-roadmap-title">Two lines, one stop.</h2>
+      <p>Frown and V9 meet where V9 runs real pages. The next stops are plans, not dates.</p>
+    </div>
+    <div class="fr-transit-wrap" tabindex="0" aria-label="The roadmap as a transit map; scroll sideways on a small screen">
+      <!-- transit:start --><svg class="fr-transit" viewBox="0 0 1214 450" width="1214" height="450" role="img" aria-labelledby="fr-transit-desc"><desc id="fr-transit-desc">Frown: A browser in C (built), Its own look (built), Ad Drawer (built), Sign in with Fridge (built), Runs headless (built), V9 in real pages (next). V9: Sealed sandbox (built), Modern syntax (built), Proxy (built), Maps, patterns, dates (built), Generators (now), Async and await (next), Faster V9 (next), V9 in real pages (next).</desc><g class="fr-line" style="--line: #ffb45c"><text class="fr-line-name" x="388" y="131" text-anchor="end">Frown</text><path class="fr-track" d="M414.0 126.0 C480.0 126.0 480.0 100.0 546.0 100.0M546.0 100.0 C612.0 100.0 612.0 100.0 678.0 100.0M678.0 100.0 C744.0 100.0 744.0 126.0 810.0 126.0M810.0 126.0 C876.0 126.0 876.0 100.0 942.0 100.0" pathLength="1"/><path class="fr-track is-future" d="M942.0 100.0 C1008.0 100.0 1008.0 199.0 1074.0 199.0"/></g><g class="fr-line" style="--line: #b79bff"><text class="fr-line-name" x="124" y="335" text-anchor="end">V9</text><path class="fr-track" d="M150.0 330.0 C216.0 330.0 216.0 330.0 282.0 330.0M282.0 330.0 C348.0 330.0 348.0 330.0 414.0 330.0M414.0 330.0 C480.0 330.0 480.0 330.0 546.0 330.0M546.0 330.0 C612.0 330.0 612.0 330.0 678.0 330.0" pathLength="1"/><path class="fr-track is-future" d="M678.0 330.0 C744.0 330.0 744.0 330.0 810.0 330.0M810.0 330.0 C876.0 330.0 876.0 330.0 942.0 330.0M942.0 330.0 C1008.0 330.0 1008.0 231.0 1074.0 231.0"/></g><rect class="fr-interchange" x="1061" y="186" width="26" height="58" rx="13"/><g class="fr-stop is-done" style="--line: #ffb45c" transform="translate(414 126)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-22">A browser in C</tspan></text></g><g class="fr-stop is-done" style="--line: #ffb45c" transform="translate(546 100)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-22">Its own look</tspan></text></g><g class="fr-stop is-done" style="--line: #ffb45c" transform="translate(678 100)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-22">Ad Drawer</tspan></text></g><g class="fr-stop is-done" style="--line: #ffb45c" transform="translate(810 126)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-38">Sign in with</tspan><tspan x="0" dy="16">Fridge</tspan></text></g><g class="fr-stop is-done" style="--line: #ffb45c" transform="translate(942 100)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-22">Runs headless</tspan></text></g><g class="fr-stop is-next" style="--line: #ffb45c" transform="translate(1074 199)"><circle class="fr-dot" r="8"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-38">V9 in real</tspan><tspan x="0" dy="16">pages</tspan></text></g><g class="fr-stop is-done" style="--line: #b79bff" transform="translate(150 330)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Sealed sandbox</tspan></text></g><g class="fr-stop is-done" style="--line: #b79bff" transform="translate(282 330)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Modern syntax</tspan></text></g><g class="fr-stop is-done" style="--line: #b79bff" transform="translate(414 330)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Proxy</tspan></text></g><g class="fr-stop is-done" style="--line: #b79bff" transform="translate(546 330)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Maps,</tspan><tspan x="0" dy="16">patterns,</tspan><tspan x="0" dy="16">dates</tspan></text></g><g class="fr-stop is-now" style="--line: #b79bff" transform="translate(678 330)"><circle class="fr-pulse" r="15"/><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Generators</tspan></text></g><g class="fr-stop is-next" style="--line: #b79bff" transform="translate(810 330)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Async and</tspan><tspan x="0" dy="16">await</tspan></text></g><g class="fr-stop is-next" style="--line: #b79bff" transform="translate(942 330)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Faster V9</tspan></text></g><g class="fr-stop is-next" style="--line: #b79bff" transform="translate(1074 231)"><circle class="fr-dot" r="8"/></g></svg><!-- transit:end -->
+    </div>
+    <ul class="fr-legend" aria-label="Key">
+      <li><i class="is-done"></i>Built</li><li><i class="is-now"></i>Being built now</li><li><i class="is-next"></i>Next</li><li><i class="is-interchange"></i>Where they meet</li>
+    </ul>
+  </section>
+
+  <section class="fr-ending">
+    <p class="fr-kicker">Can I try it?</p>
+    <h2>Not yet.</h2>
+    <p class="fr-ending-text">For now Frown is one person's everyday browser. This page will say when you can download it.</p>
+  </section>
+  </main>
+
+  <footer class="fr-footer">
+    <span>Frown · frown.lol</span>
+    <span>Made at the <a href="https://fridge.run/">fridge</a></span>
+  </footer>
+  <nav class="fr-progress" data-fr-progress aria-label="Chapters"></nav>
+</div>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

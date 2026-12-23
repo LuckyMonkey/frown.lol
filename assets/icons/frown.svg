@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Frown's app icon: the yellow frowning face (U+2639) the window title draws, as a filled face so it reads at 16 px. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="face" cx="0.42" cy="0.36" r="0.7">
+      <stop offset="0" stop-color="#ffdc6a"/>
+      <stop offset="0.7" stop-color="#f9c740"/>
+      <stop offset="1" stop-color="#e9a923"/>
+    </radialGradient>
+  </defs>
+  <circle cx="128" cy="128" r="114" fill="url(#face)" stroke="#a8720f" stroke-width="8"/>
+  <ellipse cx="88" cy="102" rx="15" ry="22" fill="#3b2a0e"/>
+  <ellipse cx="168" cy="102" rx="15" ry="22" fill="#3b2a0e"/>
+  <path d="M 74 192 Q 128 138 182 192" fill="none" stroke="#3b2a0e" stroke-width="17" stroke-linecap="round"/>
+</svg>
