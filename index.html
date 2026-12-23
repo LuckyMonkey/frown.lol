@@ -28,7 +28,9 @@
     <a class="fr-brand" href="#top"><img src="assets/icons/frown.svg" alt="" width="28" height="28">Frown</a>
     <nav aria-label="Sections">
       <a href="#fr-browser">The browser</a>
+      <a href="#fr-look">The look</a>
       <a href="#fr-v9">V9</a>
+      <a href="#fr-objects">What's next</a>
       <a href="#fr-numbers">Numbers</a>
       <a href="#fr-roadmap">Roadmap</a>
     </nav>
@@ -36,18 +38,26 @@
 
   <main>
   <section class="fr-hero" id="top">
-    <div class="fr-hero-copy">
-      <p class="fr-kicker">frown.lol</p>
-      <h1>Frown<br>at bloat.</h1>
-      <p class="fr-intro">A web browser for Linux, written in C. It stays small, keeps ads in a drawer, and grows a JavaScript engine of its own.</p>
-      <ul class="fr-hero-apps">
-        <li><a href="#fr-browser">The browser</a></li>
-        <li><a href="#fr-v9" style="--accent: #b79bff">V9</a></li>
-        <li><a href="#fr-numbers" style="--accent: #8fd3ff">The numbers</a></li>
-      </ul>
+    <div class="fr-hero-grid">
+      <div class="fr-hero-copy">
+        <p class="fr-kicker">frown.lol</p>
+        <h1>Frown<br>at bloat.</h1>
+        <p class="fr-intro">A web browser for Linux, written in C. It stays small, keeps ads in a drawer, and grows a JavaScript engine of its own.</p>
+        <ul class="fr-hero-apps">
+          <li><a href="#fr-browser">The browser</a></li>
+          <li><a href="#fr-look" style="--accent: #ffd66b">The look</a></li>
+          <li><a href="#fr-v9" style="--accent: #b79bff">V9</a></li>
+          <li><a href="#fr-objects" style="--accent: #5ccfe6">What's next</a></li>
+          <li><a href="#fr-numbers" style="--accent: #8fd3ff">The numbers</a></li>
+        </ul>
+      </div>
+      <div class="fr-globe" aria-hidden="true">
+        <div class="fr-globe-3d">
+          <div class="fr-earth"><div class="fr-earth-map"></div><div class="fr-earth-clouds"></div></div>
+          <div class="fr-orbit"><img class="fr-orbiter" src="assets/icons/frown.svg" alt="" width="256" height="256"></div>
+        </div>
+      </div>
     </div>
-    <img class="fr-sun" src="assets/icons/frown.svg" alt="" width="256" height="256">
-    <div class="fr-horizon" aria-hidden="true"></div>
     <p class="fr-scroll-cue" data-fr-scroll-cue>Scroll <span>↓</span></p>
   </section>
 
@@ -90,6 +100,46 @@
     </div>
   </section>
 
+  <section class="fr-app is-shot-left" id="fr-look" data-fr-chapter style="--accent: #ffd66b" aria-labelledby="fr-look-title">
+    <div class="fr-app-stage">
+      <figure class="fr-peek is-window" data-fr-peek>
+        <img src="assets/shots/frown-chrome.webp" width="1440" height="900" alt="Frown reading Wikipedia: the controls float in small dark shapes, the address split into pills for https, en, wikipedia.org and the path" loading="lazy" decoding="async">
+      </figure>
+      <div class="fr-app-copy">
+        <p class="fr-kicker">The look · Ghost chrome <span class="fr-status">Used every day</span></p>
+        <h2 id="fr-look-title"><span class="fr-app-name">Frown</span> Gets out of the way.</h2>
+        <p class="fr-app-intro">The page fills the window. Each control floats in its own small dark shape; scroll down and they fade and let your clicks through to the page, reach for the top edge and they come back. Prefer a toolbar that stays put? Pin it.</p>
+        <dl class="fr-facts">
+          <div><dt>Address</dt><dd>A pill for each part: https, each subdomain, the site in bold, the path, each setting. Click one to change only that part</dd></div>
+          <div><dt>Loading</dt><dd>A band across the top and a little pixel meter, no spinner</dd></div>
+          <div><dt>Your apps</dt><dd>A plate of your sites (Alt+Home); the number keys open the first ten</dd></div>
+          <div><dt>Quiet</dt><dd>Apps you are not using freeze and come back where you were; one speaker for every app's sound, on your desktop's media keys</dd></div>
+          <div><dt>Help</dt><dd>F1 shows every shortcut on one sheet</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="fr-app is-shot-right" id="fr-pocket" data-fr-chapter style="--accent: #ff8fb1" aria-labelledby="fr-pocket-title">
+    <div class="fr-app-stage">
+      <figure class="fr-peek is-window fr-concept" data-fr-peek>
+        <img class="fr-concept-desk" src="assets/shots/frown-reading.webp" width="1440" height="900" alt="" loading="lazy" decoding="async">
+        <div class="fr-phone"><span class="fr-phone-cam" aria-hidden="true"></span><img src="assets/shots/frown-narrow.webp" width="390" height="844" alt="The phone-width version of a Wikipedia article in a phone-shaped Frown window, floating over the desktop" loading="lazy" decoding="async"></div>
+        <figcaption class="fr-concept-tag">Concept</figcaption>
+      </figure>
+      <div class="fr-app-copy">
+        <p class="fr-kicker">A phone-sized Frown <span class="fr-status">Concept, not built yet</span></p>
+        <h2 id="fr-pocket-title"><span class="fr-app-name">Pocket</span> The mobile web, on your desktop.</h2>
+        <p class="fr-app-intro">A phone-shaped Frown window that floats over your work: sites show their phone version in a narrow, rounded frame you can keep beside whatever else is open. Chat, a timetable, a recipe, always to hand. This is a drawing of the idea, made before we build it.</p>
+        <dl class="fr-facts">
+          <div><dt>What you see</dt><dd>The site's phone layout, at phone width</dd></div>
+          <div><dt>Where</dt><dd>On top of your desktop, out of the way of your other windows</dd></div>
+          <div><dt>Status</dt><dd>Being designed</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
   <section class="fr-app is-shot-left" id="fr-v9" data-fr-chapter style="--accent: #b79bff" aria-labelledby="fr-v9-title">
     <div class="fr-app-stage">
       <figure class="fr-peek is-window" data-fr-peek>
@@ -100,9 +150,9 @@
         <h2 id="fr-v9-title"><span class="fr-app-name">V9</span> JavaScript, our own way.</h2>
         <p class="fr-app-intro">Inside Frown we are building V9, a JavaScript engine compiled to WebAssembly. Each script runs in a sealed sandbox with no files, no network and firm limits. It does not run real web pages yet: that is the stop the whole roadmap is heading for.</p>
         <dl class="fr-facts">
-          <div><dt>Passes</dt><dd>14,456 of the 34,549 official Test262 tests</dd></div>
-          <div><dt>Knows</dt><dd>Classes, closures, Proxy, Map and Set, regular expressions, dates</dd></div>
-          <div><dt>Being built</dt><dd>Generators, then async and await</dd></div>
+          <div><dt>Passes</dt><dd>17,102 of the 34,707 official Test262 tests</dd></div>
+          <div><dt>Knows</dt><dd>Classes, closures, Proxy, Map and Set, regular expressions, dates, generators</dd></div>
+          <div><dt>Being built</dt><dd>Async and await, then a faster V9</dd></div>
           <div><dt>Sandbox</dt><dd>Runs only what it is handed; a runaway loop ends in an error, not a hang</dd></div>
           <div><dt>Try it</dt><dd>The V9 Console, at frown://v9/ inside Frown</dd></div>
         </dl>
@@ -110,7 +160,91 @@
     </div>
   </section>
 
+  <section class="fr-app is-shot-right" id="fr-objects" data-fr-chapter style="--accent: #5ccfe6" aria-labelledby="fr-objects-title">
+    <div class="fr-app-stage">
+      <figure class="fr-peek fr-diagram" data-fr-peek aria-hidden="true">
+        <div class="fr-objpage">
+          <div class="fr-objbar"><span class="fr-pill is-https">https:(</span><span class="fr-pill is-site">example.org</span><span class="fr-pill is-path">/recipes</span></div>
+          <div class="fr-objgrid">
+            <span class="fr-obj is-shared"><b>Page shell</b><i>v12 · checked</i></span>
+            <span class="fr-obj is-shared"><b>Styles</b><i>v12 · checked</i></span>
+            <span class="fr-obj is-shared"><b>Images</b><i>checked</i></span>
+            <span class="fr-obj is-shared"><b>Fonts</b><i>checked</i></span>
+            <span class="fr-obj is-shared"><b>Scripts</b><i>v12 · checked</i></span>
+            <span class="fr-obj is-yours"><b>Your account</b><i>straight from the site</i></span>
+          </div>
+        </div>
+      </figure>
+      <div class="fr-app-copy">
+        <p class="fr-kicker">Object-based browsing <span class="fr-status">Planned</span></p>
+        <h2 id="fr-objects-title"><span class="fr-app-name">Objects</span> Pages, in parts.</h2>
+        <p class="fr-app-intro">Already, every site you keep is an object on your plate, and every address is a row of parts you can edit one at a time. Next, Frown treats the parts of a site that are the same for everyone (its shell, styles, images, scripts and fonts) as versioned objects, checked byte for byte, that it can keep or fetch from nearby where the publisher allows it.</p>
+        <dl class="fr-facts">
+          <div><dt>Always from the site</dt><dd>Logins, your account, anything personal, videos and anything you change</dd></div>
+          <div><dt>The address</dt><dd>Stays the real https:// one; an https:( pill shows a page came in parts</dd></div>
+          <div><dt>Trust</dt><dd>Every part is checked on its own; nothing nearby gets to say who a site is</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="fr-app is-shot-left" id="fr-f2f" data-fr-chapter style="--accent: #5ccfe6" aria-labelledby="fr-f2f-title">
+    <div class="fr-app-stage">
+      <figure class="fr-peek fr-diagram" data-fr-peek aria-hidden="true">
+        <svg class="fr-f2f-map" viewBox="0 0 520 360">
+          <g class="fr-f2f-links"><path d="M120 110 L400 110"/><path d="M120 110 L260 280"/><path d="M400 110 L260 280"/></g>
+          <g class="fr-f2f-pulses"><circle r="5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M120 110 L400 110"/></circle><circle r="5"><animateMotion dur="3.1s" repeatCount="indefinite" path="M260 280 L120 110"/></circle><circle r="5"><animateMotion dur="2.2s" repeatCount="indefinite" path="M400 110 L260 280"/></circle></g>
+          <g class="fr-f2f-node" transform="translate(120 110)"><circle r="44"/><image href="assets/icons/frown.svg" x="-28" y="-28" width="56" height="56"/><text y="72">Your laptop</text></g>
+          <g class="fr-f2f-node" transform="translate(400 110)"><circle r="44"/><image href="assets/icons/frown.svg" x="-28" y="-28" width="56" height="56"/><text y="72">Your other Frown</text></g>
+          <g class="fr-f2f-node is-fridge" transform="translate(260 280)"><circle r="44"/><text class="fr-f2f-emoji" y="14">🧊</text><text y="72">The fridge</text></g>
+        </svg>
+      </figure>
+      <div class="fr-app-copy">
+        <p class="fr-kicker">F2F · Frown to Frown <span class="fr-status">Planned</span></p>
+        <h2 id="fr-f2f-title"><span class="fr-app-name">F2F</span> Your Frowns, talking.</h2>
+        <p class="fr-app-intro">A signed, private link between your own Frowns and the fridge. It will carry those checked page parts, keep your things in step, and let you use the Frown at home from somewhere else. It is not a tunnel to the open internet, and it never replaces HTTPS.</p>
+        <dl class="fr-facts">
+          <div><dt>Today</dt><dd>Your bookmarks and homepage, kept in step with the fridge</dd></div>
+          <div><dt>Next</dt><dd>The Frown-to-Frown link, then shared page parts</dd></div>
+          <div><dt>Frown Anywhere</dt><dd>Your home Frown, from another Frown or from fridge.run</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="fr-app is-shot-right" id="fr-ai" data-fr-chapter style="--accent: #7bd88f" aria-labelledby="fr-ai-title">
+    <div class="fr-app-stage">
+      <figure class="fr-peek fr-diagram" data-fr-peek aria-hidden="true">
+        <div class="fr-aiwin">
+          <div class="fr-aibar"><span class="fr-dotrow"><i></i><i></i><i></i></span><span class="fr-pill is-site">timetable.example</span><span class="fr-lease">🤖 Assistant has the wheel · 4:52 left <b>Take back</b></span></div>
+          <div class="fr-aibody">
+            <span class="fr-line w80"></span><span class="fr-line w60"></span><span class="fr-line w90"></span>
+            <span class="fr-aibtn">Find the next train</span>
+            <span class="fr-line w70"></span><span class="fr-line w50"></span>
+            <span class="fr-cursor is-you">you</span><span class="fr-cursor is-ai">assistant</span>
+          </div>
+        </div>
+      </figure>
+      <div class="fr-app-copy">
+        <p class="fr-kicker">Frown Headless · AI in the same browser <span class="fr-status">Planned</span></p>
+        <h2 id="fr-ai-title"><span class="fr-app-name">Together</span> AI that asks for the wheel.</h2>
+        <p class="fr-app-intro">Frown already runs without a window for scripts: hand it a page, get a screenshot or the page's HTML back as JSON. Next, an assistant can join the Frown you are using: first it only looks at the page you pick, then it may drive for a short, limited time, and one click takes the wheel back.</p>
+        <dl class="fr-facts">
+          <div><dt>Today</dt><dd>frown --headless: a page in, a screenshot or the HTML out</dd></div>
+          <div><dt>Next</dt><dd>"Let AI view this page", then hand over and take back</dd></div>
+          <div><dt>Never</dt><dd>A second browser, copied passwords or cookies, or a fresh login behind your back</dd></div>
+          <div><dt>Tested with</dt><dd>Three different assistants on one running Frown</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
   <section class="fr-numbers" id="fr-numbers" data-fr-chapter style="--accent: #8fd3ff" aria-labelledby="fr-numbers-title">
+    <div class="fr-meteor-scene" aria-hidden="true">
+      <div class="fr-blur-earth"><div class="fr-earth"><div class="fr-earth-map"></div><div class="fr-earth-clouds"></div></div></div>
+      <span class="fr-streak s1"></span><span class="fr-streak s2"></span><span class="fr-streak s3"></span><span class="fr-streak s4"></span><span class="fr-streak s5"></span>
+      <div class="fr-meteor"><span class="fr-trail"></span><span class="fr-glow"></span><img class="fr-meteor-face" src="assets/icons/frown.svg" alt="" width="256" height="256"></div>
+    </div>
     <div class="fr-section-intro">
       <p class="fr-kicker">Measured, not promised</p>
       <h2 id="fr-numbers-title">Honest numbers.</h2>
@@ -164,14 +298,14 @@
   <section class="fr-roadmap-section" id="fr-roadmap" data-fr-chapter aria-labelledby="fr-roadmap-title">
     <div class="fr-section-intro">
       <p class="fr-kicker">The roadmap</p>
-      <h2 id="fr-roadmap-title">Two lines, one stop.</h2>
-      <p>Frown and V9 meet where V9 runs real pages. The next stops are plans, not dates.</p>
+      <h2 id="fr-roadmap-title">Four lines, one stop.</h2>
+      <p>Four lines meet at one stop: the browser, its own engine, Frown-to-Frown and AI, all in one Frown. The next stops are plans, not dates.</p>
     </div>
     <div class="fr-transit-wrap" tabindex="0" aria-label="The roadmap as a transit map; scroll sideways on a small screen">
-      <!-- transit:start --><svg class="fr-transit" viewBox="0 0 1214 450" width="1214" height="450" role="img" aria-labelledby="fr-transit-desc"><desc id="fr-transit-desc">Frown: A browser in C (built), Its own look (built), Ad Drawer (built), Sign in with Fridge (built), Runs headless (built), V9 in real pages (next). V9: Sealed sandbox (built), Modern syntax (built), Proxy (built), Maps, patterns, dates (built), Generators (now), Async and await (next), Faster V9 (next), V9 in real pages (next).</desc><g class="fr-line" style="--line: #ffb45c"><text class="fr-line-name" x="388" y="131" text-anchor="end">Frown</text><path class="fr-track" d="M414.0 126.0 C480.0 126.0 480.0 100.0 546.0 100.0M546.0 100.0 C612.0 100.0 612.0 100.0 678.0 100.0M678.0 100.0 C744.0 100.0 744.0 126.0 810.0 126.0M810.0 126.0 C876.0 126.0 876.0 100.0 942.0 100.0" pathLength="1"/><path class="fr-track is-future" d="M942.0 100.0 C1008.0 100.0 1008.0 199.0 1074.0 199.0"/></g><g class="fr-line" style="--line: #b79bff"><text class="fr-line-name" x="124" y="335" text-anchor="end">V9</text><path class="fr-track" d="M150.0 330.0 C216.0 330.0 216.0 330.0 282.0 330.0M282.0 330.0 C348.0 330.0 348.0 330.0 414.0 330.0M414.0 330.0 C480.0 330.0 480.0 330.0 546.0 330.0M546.0 330.0 C612.0 330.0 612.0 330.0 678.0 330.0" pathLength="1"/><path class="fr-track is-future" d="M678.0 330.0 C744.0 330.0 744.0 330.0 810.0 330.0M810.0 330.0 C876.0 330.0 876.0 330.0 942.0 330.0M942.0 330.0 C1008.0 330.0 1008.0 231.0 1074.0 231.0"/></g><rect class="fr-interchange" x="1061" y="186" width="26" height="58" rx="13"/><g class="fr-stop is-done" style="--line: #ffb45c" transform="translate(414 126)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-22">A browser in C</tspan></text></g><g class="fr-stop is-done" style="--line: #ffb45c" transform="translate(546 100)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-22">Its own look</tspan></text></g><g class="fr-stop is-done" style="--line: #ffb45c" transform="translate(678 100)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-22">Ad Drawer</tspan></text></g><g class="fr-stop is-done" style="--line: #ffb45c" transform="translate(810 126)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-38">Sign in with</tspan><tspan x="0" dy="16">Fridge</tspan></text></g><g class="fr-stop is-done" style="--line: #ffb45c" transform="translate(942 100)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-22">Runs headless</tspan></text></g><g class="fr-stop is-next" style="--line: #ffb45c" transform="translate(1074 199)"><circle class="fr-dot" r="8"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-38">V9 in real</tspan><tspan x="0" dy="16">pages</tspan></text></g><g class="fr-stop is-done" style="--line: #b79bff" transform="translate(150 330)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Sealed sandbox</tspan></text></g><g class="fr-stop is-done" style="--line: #b79bff" transform="translate(282 330)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Modern syntax</tspan></text></g><g class="fr-stop is-done" style="--line: #b79bff" transform="translate(414 330)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Proxy</tspan></text></g><g class="fr-stop is-done" style="--line: #b79bff" transform="translate(546 330)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Maps,</tspan><tspan x="0" dy="16">patterns,</tspan><tspan x="0" dy="16">dates</tspan></text></g><g class="fr-stop is-now" style="--line: #b79bff" transform="translate(678 330)"><circle class="fr-pulse" r="15"/><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Generators</tspan></text></g><g class="fr-stop is-next" style="--line: #b79bff" transform="translate(810 330)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Async and</tspan><tspan x="0" dy="16">await</tspan></text></g><g class="fr-stop is-next" style="--line: #b79bff" transform="translate(942 330)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Faster V9</tspan></text></g><g class="fr-stop is-next" style="--line: #b79bff" transform="translate(1074 231)"><circle class="fr-dot" r="8"/></g></svg><!-- transit:end -->
+      <!-- transit:start --><svg class="fr-transit" viewBox="0 0 1274 650" width="1274" height="650" role="img" aria-labelledby="fr-transit-desc"><desc id="fr-transit-desc">Frown: A browser in C (built), Its own look (built), Ad Drawer (built), Sign in with Fridge (built), Runs headless (built), All in one Frown (next). V9: Sealed sandbox (built), Modern syntax (built), Maps, patterns, dates (built), Generators (built), Async and await (now), Faster V9 (next), Real pages (next), All in one Frown (next). F2F: Bookmarks sync (built), Frown to Frown link (next), Page objects (next), Frown Anywhere (next), All in one Frown (next). AI: Headless captures (built), AI sees your page (next), Hand over, take back (next), Three AIs, one Frown (next), All in one Frown (next).</desc><g class="fr-line" style="--line: #ffb45c"><text class="fr-line-name" x="398" y="117" text-anchor="end">Frown</text><path class="fr-track" d="M424.0 112.0 C490.0 112.0 490.0 90.0 556.0 90.0M556.0 90.0 C622.0 90.0 622.0 90.0 688.0 90.0M688.0 90.0 C754.0 90.0 754.0 112.0 820.0 112.0M820.0 112.0 C886.0 112.0 886.0 90.0 952.0 90.0" pathLength="1"/><path class="fr-track is-future" d="M952.0 90.0 C1018.0 90.0 1018.0 264.0 1084.0 264.0"/></g><g class="fr-line" style="--line: #b79bff"><text class="fr-line-name" x="134" y="245" text-anchor="end">V9</text><path class="fr-track" d="M160.0 240.0 C226.0 240.0 226.0 262.0 292.0 262.0M292.0 262.0 C358.0 262.0 358.0 240.0 424.0 240.0M424.0 240.0 C490.0 240.0 490.0 240.0 556.0 240.0M556.0 240.0 C622.0 240.0 622.0 262.0 688.0 262.0" pathLength="1"/><path class="fr-track is-future" d="M688.0 262.0 C754.0 262.0 754.0 240.0 820.0 240.0M820.0 240.0 C886.0 240.0 886.0 240.0 952.0 240.0M952.0 240.0 C1018.0 240.0 1018.0 298.0 1084.0 298.0"/></g><g class="fr-line" style="--line: #5ccfe6"><text class="fr-line-name" x="530" y="417" text-anchor="end">F2F</text><path class="fr-track is-future" d="M556.0 412.0 C622.0 412.0 622.0 390.0 688.0 390.0M688.0 390.0 C754.0 390.0 754.0 390.0 820.0 390.0M820.0 390.0 C886.0 390.0 886.0 412.0 952.0 412.0M952.0 412.0 C1018.0 412.0 1018.0 332.0 1084.0 332.0"/></g><g class="fr-line" style="--line: #7bd88f"><text class="fr-line-name" x="530" y="545" text-anchor="end">AI</text><path class="fr-track is-future" d="M556.0 540.0 C622.0 540.0 622.0 540.0 688.0 540.0M688.0 540.0 C754.0 540.0 754.0 562.0 820.0 562.0M820.0 562.0 C886.0 562.0 886.0 540.0 952.0 540.0M952.0 540.0 C1018.0 540.0 1018.0 366.0 1084.0 366.0"/></g><rect class="fr-interchange" x="1071" y="251" width="26" height="128" rx="13"/><g class="fr-stop is-done" style="--line: #ffb45c" transform="translate(424 112)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-22">A browser in C</tspan></text></g><g class="fr-stop is-done" style="--line: #ffb45c" transform="translate(556 90)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-22">Its own look</tspan></text></g><g class="fr-stop is-done" style="--line: #ffb45c" transform="translate(688 90)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-22">Ad Drawer</tspan></text></g><g class="fr-stop is-done" style="--line: #ffb45c" transform="translate(820 112)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-38">Sign in with</tspan><tspan x="0" dy="16">Fridge</tspan></text></g><g class="fr-stop is-done" style="--line: #ffb45c" transform="translate(952 90)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-22">Runs headless</tspan></text></g><g class="fr-stop is-next" style="--line: #ffb45c" transform="translate(1084 264)"><circle class="fr-dot" r="8"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-38">All in one</tspan><tspan x="0" dy="16">Frown</tspan></text></g><g class="fr-stop is-done" style="--line: #b79bff" transform="translate(160 240)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Sealed sandbox</tspan></text></g><g class="fr-stop is-done" style="--line: #b79bff" transform="translate(292 262)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Modern syntax</tspan></text></g><g class="fr-stop is-done" style="--line: #b79bff" transform="translate(424 240)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Maps,</tspan><tspan x="0" dy="16">patterns,</tspan><tspan x="0" dy="16">dates</tspan></text></g><g class="fr-stop is-done" style="--line: #b79bff" transform="translate(556 240)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Generators</tspan></text></g><g class="fr-stop is-now" style="--line: #b79bff" transform="translate(688 262)"><circle class="fr-pulse" r="15"/><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Async and</tspan><tspan x="0" dy="16">await</tspan></text></g><g class="fr-stop is-next" style="--line: #b79bff" transform="translate(820 240)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Faster V9</tspan></text></g><g class="fr-stop is-next" style="--line: #b79bff" transform="translate(952 240)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Real pages</tspan></text></g><g class="fr-stop is-next" style="--line: #b79bff" transform="translate(1084 298)"><circle class="fr-dot" r="8"/></g><g class="fr-stop is-done" style="--line: #5ccfe6" transform="translate(556 412)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-22">Bookmarks sync</tspan></text></g><g class="fr-stop is-next" style="--line: #5ccfe6" transform="translate(688 390)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-38">Frown to Frown</tspan><tspan x="0" dy="16">link</tspan></text></g><g class="fr-stop is-next" style="--line: #5ccfe6" transform="translate(820 390)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-22">Page objects</tspan></text></g><g class="fr-stop is-next" style="--line: #5ccfe6" transform="translate(952 412)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="-22">Frown Anywhere</tspan></text></g><g class="fr-stop is-next" style="--line: #5ccfe6" transform="translate(1084 332)"><circle class="fr-dot" r="8"/></g><g class="fr-stop is-done" style="--line: #7bd88f" transform="translate(556 540)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Headless</tspan><tspan x="0" dy="16">captures</tspan></text></g><g class="fr-stop is-next" style="--line: #7bd88f" transform="translate(688 540)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">AI sees your</tspan><tspan x="0" dy="16">page</tspan></text></g><g class="fr-stop is-next" style="--line: #7bd88f" transform="translate(820 562)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Hand over,</tspan><tspan x="0" dy="16">take back</tspan></text></g><g class="fr-stop is-next" style="--line: #7bd88f" transform="translate(952 540)"><circle class="fr-dot" r="7"/><text class="fr-stop-name" text-anchor="middle" y="0"><tspan x="0" dy="30">Three AIs, one</tspan><tspan x="0" dy="16">Frown</tspan></text></g><g class="fr-stop is-next" style="--line: #7bd88f" transform="translate(1084 366)"><circle class="fr-dot" r="8"/></g></svg><!-- transit:end -->
     </div>
     <ul class="fr-legend" aria-label="Key">
-      <li><i class="is-done"></i>Built</li><li><i class="is-now"></i>Being built now</li><li><i class="is-next"></i>Next</li><li><i class="is-interchange"></i>Where they meet</li>
+      <li><i class="is-done"></i>Built</li><li><i class="is-now"></i>Being built now</li><li><i class="is-next"></i>Next</li><li><i class="is-interchange"></i>Where they all meet</li>
     </ul>
   </section>
 
