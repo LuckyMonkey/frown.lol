@@ -237,7 +237,7 @@
           <g class="fr-f2f-pulses"><circle r="5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M120 110 L400 110"/></circle><circle r="5"><animateMotion dur="3.1s" repeatCount="indefinite" path="M260 280 L120 110"/></circle><circle r="5"><animateMotion dur="2.2s" repeatCount="indefinite" path="M400 110 L260 280"/></circle></g>
           <g class="fr-f2f-node" transform="translate(120 110)"><circle r="44"/><image href="assets/icons/frown.svg" x="-28" y="-28" width="56" height="56"/><text y="72">Your laptop</text></g>
           <g class="fr-f2f-node" transform="translate(400 110)"><circle r="44"/><image href="assets/icons/frown.svg" x="-28" y="-28" width="56" height="56"/><text y="72">Your other Frown</text></g>
-          <g class="fr-f2f-node is-fridge" transform="translate(260 280)"><circle r="44"/><text class="fr-f2f-emoji" y="14">🧊</text><text y="72">The fridge</text></g>
+          <g class="fr-f2f-node is-fridge" transform="translate(260 280)"><circle r="44"/><image href="https://fridge.run/emoji/concepts/classic-base.svg" x="-27" y="-29" width="54" height="54"/><text y="72">The fridge</text></g>
         </svg>
       </figure>
       <div class="fr-app-copy">
@@ -265,9 +265,9 @@
           <div class="fr-aibar"><span class="fr-dotrow"><i></i><i></i><i></i></span><span class="fr-pill is-site">timetable.example</span><span class="fr-lease">🤖 Assistant has the wheel · 4:52 left <b>Take back</b></span></div>
           <div class="fr-aibody">
             <span class="fr-line w80"></span><span class="fr-line w60"></span><span class="fr-line w90"></span>
-            <span class="fr-aibtn">Find the next train</span>
+            <span class="fr-aibtn-row"><span class="fr-aibtn">Find the next train</span><span class="fr-cursor is-ai">assistant</span></span>
             <span class="fr-line w70"></span><span class="fr-line w50"></span>
-            <span class="fr-cursor is-you">you</span><span class="fr-cursor is-ai">assistant</span>
+            <span class="fr-cursor is-you">you</span>
           </div>
         </div>
       </figure>
@@ -370,10 +370,12 @@
 
   <footer class="fr-footer">
     <span>Frown · frown.lol</span>
-    <span>Made at the <a href="https://fridge.run/">fridge</a></span>
+    <span>Made at the <a href="https://fridge.run/">fridge</a> :fridge:</span>
   </footer>
   <nav class="fr-progress" data-fr-progress aria-label="Chapters"></nav>
 </div>
 <script src="assets/site.js?v=7" defer></script>
+<script src="https://fridge.run/emoji/fridge-emoji.js" defer></script>
+<script>addEventListener("load", () => window.FridgeEmoji && FridgeEmoji.render(document.querySelector(".fr-footer")));</script>
 </body>
 </html>

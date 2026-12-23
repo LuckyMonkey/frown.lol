@@ -20,8 +20,8 @@
 .fr-scroll-cue.is-gone { opacity: 0; }
 
 /* A program: the screenshot is wider than its half of the page and runs off the edge. */
-.fr-app { position: relative; padding: 18vh 0 10vh; scroll-margin-top: 1rem; }
-.fr-app-stage { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 82vh; max-width: 1320px; margin: 0 auto; }
+.fr-app { position: relative; padding: 11vh 0 6vh; scroll-margin-top: 1rem; }   /* shorter chapters, less air (owner 2026-12-23) */
+.fr-app-stage { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 60vh; max-width: 1320px; margin: 0 auto; }
 .fr-peek { --shift: 0px; position: relative; margin: 0; grid-row: 1; z-index: 0; transform: translate3d(var(--shift), 0, 0); will-change: transform; }
 .fr-peek img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 40px 120px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 255, 255, .08), 0 0 90px color-mix(in srgb, var(--accent) 22%, transparent); }
 .is-shot-right .fr-peek { grid-column: 2; width: 125%; justify-self: start; margin-right: -32%; }
@@ -288,18 +288,24 @@ a { color: #ffcf7a; }
 .fr-aibtn { justify-self: start; padding: .5rem 1rem; border-radius: 10px; background: #2c6bd6; color: #fff; font-weight: 700; font-size: .9rem; box-shadow: 0 0 0 3px rgba(123, 216, 143, .55); }
 .fr-cursor { position: absolute; padding: .15rem .45rem .15rem 1.1rem; border-radius: 6px; font-size: .72rem; font-weight: 700; }
 .fr-cursor::before { content: ""; position: absolute; left: .2rem; top: -.2rem; border: .45rem solid transparent; border-top-color: currentColor; border-left-color: currentColor; transform: rotate(-8deg); }
-.fr-cursor.is-ai { left: 30%; top: 49%; color: #7bd88f; background: rgba(123, 216, 143, .14); animation: fr-ai-move 5s ease-in-out infinite; }
-.fr-cursor.is-you { right: 12%; bottom: 14%; color: #ffcf7a; background: rgba(255, 180, 92, .14); }
-@keyframes fr-ai-move { 0%, 100% { transform: translate(0, 0); } 45% { transform: translate(-3.5rem, -.4rem); } 60% { transform: translate(-3.5rem, -.4rem) scale(.92); } }
+/* owner 2026-12-23: the assistant's cursor never covers words: it glides in from the right and stops with its tip on
+   the button's edge, its label out in the empty space, on a solid backing */
+.fr-aibtn-row { position: relative; justify-self: start; }
+.fr-cursor.is-ai { left: calc(100% - .5rem); top: 70%; color: #7bd88f; background: color-mix(in srgb, #7bd88f 18%, #0d1328); white-space: nowrap; animation: fr-ai-move 5s ease-in-out infinite; }
+.fr-cursor.is-you { right: 8%; bottom: 10%; color: #ffcf7a; background: color-mix(in srgb, #ffb45c 18%, #0d1328); }
+@keyframes fr-ai-move { 0%, 100% { transform: translate(4.5rem, 1.6rem); } 45%, 60% { transform: translate(0, 0); } 52% { transform: scale(.92); } }
 
 /* ---- Speed: Frown as a rattling meteor past a blurred Earth ---- */
-.fr-meteor-scene { position: relative; height: clamp(220px, 36vh, 360px); max-width: 1180px; margin: 0 auto 3rem; border-radius: 24px; overflow: hidden; background: radial-gradient(ellipse at 30% 40%, #0d1636, #04060f 70%); border: 1px solid rgba(170, 192, 255, .12); }
-.fr-blur-earth { position: absolute; right: -8%; bottom: -55%; width: min(70vh, 62%); aspect-ratio: 1; filter: blur(7px) saturate(1.15); opacity: .9; transform: translateZ(0); }
+/* owner 2026-12-23: no box cropping the planet; it peeks up from below, whole, layered under the words, and the comet
+   frown flies IN FRONT of it, over its upper left */
+.fr-meteor-scene { --planet: min(64vh, 56%); position: relative; height: clamp(220px, 36vh, 360px); max-width: 1180px; margin: 0 auto 1rem; overflow: visible; }
+.fr-blur-earth { position: absolute; z-index: 0; right: 3%; bottom: -38%; width: var(--planet); aspect-ratio: 1; filter: blur(7px) saturate(1.15); opacity: .9; transform: translateZ(0); }
 .fr-streak { position: absolute; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, rgba(220, 235, 255, .75)) no-repeat 0 0 / var(--len, 20%) 100%; animation: fr-streak 0.9s linear infinite; }
 .fr-streak.s1 { top: 18%; --len: 22%; animation-delay: -.1s; } .fr-streak.s2 { top: 36%; --len: 14%; animation-delay: -.5s; }
 .fr-streak.s3 { top: 62%; --len: 26%; animation-delay: -.3s; } .fr-streak.s4 { top: 80%; --len: 12%; animation-delay: -.7s; } .fr-streak.s5 { top: 48%; --len: 18%; animation-delay: -.85s; }
 @keyframes fr-streak { from { transform: translate3d(100%, 0, 0); } to { transform: translate3d(-30%, 40px, 0); } }
-.fr-meteor { position: absolute; left: 38%; top: 30%; width: clamp(70px, 9vw, 110px); transform: rotate(-24deg); }
+.fr-meteor { position: absolute; z-index: 3; right: calc(3% + var(--planet) * .58); top: 22%; width: clamp(70px, 9vw, 110px); transform: rotate(-24deg); }
+.fr-numbers .fr-section-intro { position: relative; z-index: 2; }
 .fr-meteor-face { position: relative; z-index: 2; display: block; width: 100%; height: auto; animation: fr-rattle .11s steps(2) infinite; }
 .fr-glow { position: absolute; z-index: 1; inset: -30%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 200, 90, .75), rgba(255, 110, 40, .35) 45%, transparent 70%); animation: fr-flicker .18s steps(3) infinite; }
 .fr-trail { position: absolute; z-index: 0; right: 55%; top: 22%; width: 340%; height: 56%; border-radius: 50% 0 0 50%; background: radial-gradient(ellipse 100% 50% at 100% 50%, rgba(255, 240, 200, .95), rgba(255, 190, 80, .7) 22%, rgba(255, 120, 40, .28) 55%, rgba(255, 120, 40, 0) 100%); transform-origin: right center; animation: fr-flicker .14s steps(2) infinite; }
@@ -350,7 +356,9 @@ a { color: #ffcf7a; }
   .fr-aibar { flex-wrap: wrap; }
   .fr-lease { margin-left: 0; white-space: normal; }
   .fr-meteor-scene { margin: 0 1rem 2.5rem; }
-  .fr-blur-earth { width: 95%; right: -30%; bottom: -50%; }
+  .fr-meteor-scene { --planet: 86%; }
+  .fr-blur-earth { right: -12%; bottom: -30%; }
+  .fr-meteor { right: calc(-12% + var(--planet) * .58); top: 14%; }
 }
 
 /* The roadmap on a phone: one vertical strip per line. */
@@ -387,9 +395,12 @@ a { color: #ffcf7a; }
 /* Close-ups (owner 2026-12-23): each chapter shows the feature it talks about, cropped and zoomed, flying in from its
    side, instead of a full-window screenshot. Small crops are shown larger; all keep their own proportions. */
 .fr-peek.fr-zoom { display: grid; place-items: center; width: auto; margin: 0; padding: 0 clamp(1rem, 3vw, 2.5rem); }
-.is-shot-right .fr-peek.fr-zoom, .is-shot-left .fr-peek.fr-zoom { width: auto; margin: 0; justify-self: stretch; transform: translate3d(var(--shift), 0, 0); }
+.is-shot-right .fr-peek.fr-zoom, .is-shot-left .fr-peek.fr-zoom, .is-shot-right .fr-peek.fr-diagram, .is-shot-left .fr-peek.fr-diagram { width: auto; margin: 0; justify-self: stretch; transform: translate3d(var(--shift), 0, 0); }
 .fr .fr-peek.fr-zoom img { width: 100%; height: auto; border-radius: 16px; image-rendering: auto;
   box-shadow: 0 30px 90px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .1), 0 0 80px color-mix(in srgb, var(--accent) 22%, transparent); }
 .fr .fr-peek.fr-zoom img.fr-zoom-small { width: min(100%, 560px); border-radius: 22px; }
 .fr-app-intro { max-width: 34rem; }
 .fr-address .fr-pill[hidden] { display: none; }
+
+/* The fridge emoji (fridge.run/emoji shim, image mode) */
+.fridge-emoji { height: 1.25em; width: auto; vertical-align: -.28em; }
