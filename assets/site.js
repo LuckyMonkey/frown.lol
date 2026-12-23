@@ -198,7 +198,10 @@
     const { cx, cy, gsz } = geo, r = gsz / 2;
     if (!layers || layers.r !== r) layers = { r, shade: makeShade(r) };
     // Starts (and, with reduced motion, stays) at the lower left, the side of the orbit the page shows.
-    const a = reduced ? -1.05 : ((now - born) % PERIOD) / PERIOD * Math.PI * 2 - 1.05;
+    // Owner 2026-12-23: not so long behind the Earth. Same path and period, uneven speed: slow across the front, quick
+    // round the back (k = .8 keeps it in front about 70% of the time); u0 starts it where it always started.
+    const u = ((now - born) % PERIOD) / PERIOD + .9596, th = 2 * Math.PI * u + .8 * Math.cos(2 * Math.PI * u);
+    const a = reduced ? -1.05 : th - Math.PI / 2;
     const RX = gsz * .64, RY = gsz * .11;
     const ox = Math.sin(a) * RX, oy = Math.cos(a) * RY;
     const px = cx + ox * Math.cos(TILT) - oy * Math.sin(TILT), py = cy + ox * Math.sin(TILT) + oy * Math.cos(TILT);
