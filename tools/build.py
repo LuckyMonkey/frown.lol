@@ -68,5 +68,18 @@ page = root / "index.html"
 text = page.read_text()
 new = re.sub(r"(<!-- transit:start -->).*?(<!-- transit:end -->)", lambda m: m.group(1) + svg + m.group(2), text, flags=re.S)
 assert "<!-- transit:start -->" in text, "transit markers missing"
+
+# Phones: the same lines as vertical strips, each ending at the interchange.
+said = {"done": "built", "now": "being built now", "next": "next"}
+strips = ['<div class="fr-strips">']
+for line in road["lines"]:
+    strips.append(f'<section class="fr-strip" style="--line: {line["color"]}"><h3>{html.escape(line["name"])}</h3><ol>')
+    for name, state in line["stops"]:
+        hub = ' is-hub' if name == road["interchange"] else ''
+        strips.append(f'<li class="is-{state}{hub}">{html.escape(name)}<span class="fr-sr"> ({said[state]})</span></li>')
+    strips.append('</ol></section>')
+strips.append('</div>')
+assert "<!-- strips:start -->" in new, "strips markers missing"
+new = re.sub(r"(<!-- strips:start -->).*?(<!-- strips:end -->)", lambda m: m.group(1) + "".join(strips) + m.group(2), new, flags=re.S)
 page.write_text(new)
 print("transit map:", W, "x", H)
