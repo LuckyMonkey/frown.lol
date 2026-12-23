@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400" preserveAspectRatio="none">
   <!-- A low-poly world map that tiles side to side; the globe scrolls it to turn. Drawn for frown.lol. -->
   <rect width="800" height="400" fill="#1d5fae"/>
   <rect width="800" height="400" fill="url(#deep)"/>

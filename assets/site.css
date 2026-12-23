@@ -210,11 +210,6 @@ a { color: #ffcf7a; }
 .fr-hero .fr-hero-grid .fr-hero-copy { transform: none; text-align: left; }
 .fr-hero-grid .fr-intro { margin: 0; }
 .fr-hero-grid .fr-hero-apps { justify-content: flex-start; }
-.fr-earth { position: absolute; z-index: 1; inset: 0; border-radius: 50%; -webkit-mask-image: -webkit-radial-gradient(white, black); overflow: hidden; background: #1d5fae; box-shadow: 0 0 0 2px rgba(150, 200, 255, .18), 0 0 60px rgba(90, 160, 255, .45), 0 0 140px rgba(60, 120, 255, .25); }
-.fr-earth::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .28), transparent 38%), radial-gradient(circle at 72% 74%, rgba(2, 6, 25, .85), transparent 72%); box-shadow: inset -18px -24px 50px rgba(0, 0, 20, .65), inset 6px 8px 24px rgba(160, 210, 255, .35); }
-.fr-earth-map, .fr-earth-clouds { position: absolute; top: 0; left: 0; width: 400%; height: 100%; background: url("art/earth-map.svg") repeat-x 0 0 / 50% 100%; animation: fr-turn 40s linear infinite; }
-.fr-earth-clouds { background-image: url("art/clouds.svg"); animation-duration: 28s; opacity: .9; }
-@keyframes fr-turn { to { transform: translateX(-50%); } }
 @media (max-width: 900px) {
   .fr-hero-grid { grid-template-columns: 1fr; gap: 1rem; padding-top: 4.5rem; }
   .fr-hero .fr-hero-grid .fr-hero-copy { text-align: center; order: 2; }
@@ -268,22 +263,20 @@ a { color: #ffcf7a; }
 
 /* ---- Speed: Frown as a rattling meteor past a blurred Earth ---- */
 .fr-meteor-scene { position: relative; height: clamp(220px, 36vh, 360px); max-width: 1180px; margin: 0 auto 3rem; border-radius: 24px; overflow: hidden; background: radial-gradient(ellipse at 30% 40%, #0d1636, #04060f 70%); border: 1px solid rgba(170, 192, 255, .12); }
-.fr-blur-earth { position: absolute; right: -8%; bottom: -55%; width: min(70vh, 62%); aspect-ratio: 1; filter: blur(7px) saturate(1.15); opacity: .9; }
-.fr-blur-earth .fr-earth-map { animation-duration: 12s; }
-.fr-blur-earth .fr-earth-clouds { animation-duration: 8s; }
-.fr-streak { position: absolute; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(220, 235, 255, .75)); animation: fr-streak 0.9s linear infinite; }
-.fr-streak.s1 { top: 18%; width: 22%; animation-delay: -.1s; } .fr-streak.s2 { top: 36%; width: 14%; animation-delay: -.5s; }
-.fr-streak.s3 { top: 62%; width: 26%; animation-delay: -.3s; } .fr-streak.s4 { top: 80%; width: 12%; animation-delay: -.7s; } .fr-streak.s5 { top: 48%; width: 18%; animation-delay: -.85s; }
-@keyframes fr-streak { from { left: 110%; transform: translateY(0); } to { left: -30%; transform: translateY(40px); } }
+.fr-blur-earth { position: absolute; right: -8%; bottom: -55%; width: min(70vh, 62%); aspect-ratio: 1; filter: blur(7px) saturate(1.15); opacity: .9; transform: translateZ(0); }
+.fr-streak { position: absolute; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, rgba(220, 235, 255, .75)) no-repeat 0 0 / var(--len, 20%) 100%; animation: fr-streak 0.9s linear infinite; }
+.fr-streak.s1 { top: 18%; --len: 22%; animation-delay: -.1s; } .fr-streak.s2 { top: 36%; --len: 14%; animation-delay: -.5s; }
+.fr-streak.s3 { top: 62%; --len: 26%; animation-delay: -.3s; } .fr-streak.s4 { top: 80%; --len: 12%; animation-delay: -.7s; } .fr-streak.s5 { top: 48%; --len: 18%; animation-delay: -.85s; }
+@keyframes fr-streak { from { transform: translate3d(100%, 0, 0); } to { transform: translate3d(-30%, 40px, 0); } }
 .fr-meteor { position: absolute; left: 38%; top: 30%; width: clamp(70px, 9vw, 110px); transform: rotate(-24deg); }
 .fr-meteor-face { position: relative; z-index: 2; display: block; width: 100%; height: auto; animation: fr-rattle .11s steps(2) infinite; }
 .fr-glow { position: absolute; z-index: 1; inset: -30%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 200, 90, .75), rgba(255, 110, 40, .35) 45%, transparent 70%); animation: fr-flicker .18s steps(3) infinite; }
-.fr-trail { position: absolute; z-index: 0; right: 55%; top: 22%; width: 340%; height: 56%; border-radius: 50% 0 0 50%; background: linear-gradient(90deg, transparent, rgba(255, 120, 40, .25) 30%, rgba(255, 190, 80, .7) 75%, rgba(255, 240, 200, .95)); filter: blur(5px); transform-origin: right center; animation: fr-flicker .14s steps(2) infinite; }
+.fr-trail { position: absolute; z-index: 0; right: 55%; top: 22%; width: 340%; height: 56%; border-radius: 50% 0 0 50%; background: radial-gradient(ellipse 100% 50% at 100% 50%, rgba(255, 240, 200, .95), rgba(255, 190, 80, .7) 22%, rgba(255, 120, 40, .28) 55%, rgba(255, 120, 40, 0) 100%); transform-origin: right center; animation: fr-flicker .14s steps(2) infinite; }
 @keyframes fr-rattle { 0% { transform: translate(1px, -1px) rotate(-3deg); } 50% { transform: translate(-2px, 1px) rotate(3deg); } 100% { transform: translate(1px, 2px) rotate(-1deg); } }
 @keyframes fr-flicker { 0% { opacity: .85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } 100% { opacity: .9; transform: scale(.97); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .fr-earth-map, .fr-earth-clouds, .fr-orb-x, .fr-orb-y, .fr-streak, .fr-meteor-face, .fr-glow, .fr-trail, .fr-cursor.is-ai { animation: none; }
+  .fr-streak, .fr-meteor-face, .fr-glow, .fr-trail, .fr-cursor.is-ai { animation: none; }
   .fr-f2f-pulses { display: none; }
 }
 @media (max-width: 820px) {
@@ -294,31 +287,12 @@ a { color: #ffcf7a; }
 }
 @media (max-width: 900px) { .fr-hero .fr-scroll-cue { display: none; } }
 
-/* The orbit in plain 2D (WebKit on iPhone flattened the 3D one): an ellipse from two eased
-   moves a quarter-turn apart; the frown is in front on the near half, behind on the far half. */
+/* The Earth and the orbiting frown are drawn by site.js on one canvas (CSS clipping broke into tiles on iPhone). */
 .fr-globe { --g: min(40vh, 34vw, 380px); position: relative; justify-self: center; width: var(--g); height: var(--g); }
-.fr-ring { position: absolute; z-index: 0; left: -32%; top: 36%; width: 164%; height: 28%; border-radius: 50%; border: 1.5px dashed rgba(255, 214, 150, .32); transform: rotate(-12deg); }
-.fr-orb-y { position: absolute; z-index: 2; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(-12deg); }
-.fr-orb-x { position: absolute; left: 0; top: 0; animation: fr-ox 14s infinite; }
-.fr-orbiter { display: block; width: calc(var(--g) * .24); height: auto; margin: calc(var(--g) * -.12) 0 0 calc(var(--g) * -.12); filter: drop-shadow(0 0 16px rgba(255, 190, 80, .6)); animation: fr-oy 14s infinite; }
-@keyframes fr-ox {
-  0% { transform: translateX(0); animation-timing-function: ease-out; }
-  25% { transform: translateX(calc(var(--g) * .82)); animation-timing-function: ease-in; }
-  50% { transform: translateX(0); animation-timing-function: ease-out; }
-  75% { transform: translateX(calc(var(--g) * -.82)); animation-timing-function: ease-in; }
-  100% { transform: translateX(0); }
-}
-@keyframes fr-oy {
-  0% { transform: translateY(calc(var(--g) * .14)) scale(1.12); animation-timing-function: ease-in; }
-  25% { transform: translateY(0) scale(.95); animation-timing-function: ease-out; }
-  50% { transform: translateY(calc(var(--g) * -.14)) scale(.78); animation-timing-function: ease-in; }
-  75% { transform: translateY(0) scale(.95); animation-timing-function: ease-out; }
-  100% { transform: translateY(calc(var(--g) * .14)) scale(1.12); }
-}
-.fr-orb-y { animation: fr-oz 14s infinite step-end; }
-@keyframes fr-oz { 0% { z-index: 2; } 25% { z-index: 0; } 75% { z-index: 2; } 100% { z-index: 2; } }
+.fr-globe::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4f9be0, #1d5fae 45%, #071a3a 75%); box-shadow: 0 0 60px rgba(90, 160, 255, .4); transition: opacity .4s ease; }
+.fr-globe.is-drawn::before { opacity: 0; }
+.fr-globe-canvas { position: absolute; left: -50%; top: -20%; width: 200%; height: 140%; pointer-events: none; }
 @media (max-width: 900px) { .fr-globe { --g: min(30vh, 50vw); } }
-@media (prefers-reduced-motion: reduce) { .fr-orbiter { animation: none; transform: translate(calc(var(--g) * .6), calc(var(--g) * .08)); } .fr-orb-y { animation: none; } }
 
 /* Phones: the plan diagrams and the concept fit the screen instead of bleeding off it. */
 @media (max-width: 820px) {
@@ -330,6 +304,7 @@ a { color: #ffcf7a; }
   .fr-aibar { flex-wrap: wrap; }
   .fr-lease { margin-left: 0; white-space: normal; }
   .fr-meteor-scene { margin: 0 1rem 2.5rem; }
+  .fr-blur-earth { width: 95%; right: -30%; bottom: -50%; }
 }
 
 /* The roadmap on a phone: one vertical strip per line. */
@@ -351,3 +326,8 @@ a { color: #ffcf7a; }
   .fr-strip li.is-hub { padding-top: .1rem; color: #fff; font-weight: 750; }
   .fr-strip li.is-hub::after { width: .9rem; height: 1.3rem; border-radius: .45rem; background: #fff; box-shadow: 0 0 0 2px #0a0f22, 0 0 0 4px #fff; top: 0; left: -.1rem; }
 }
+
+/* Animations sleep while their section is off screen (site.js sets is-live). */
+[data-fr-live]:not(.is-live) * { animation-play-state: paused !important; }
+/* Phones: no screenshot parallax and no standing layers for it. */
+@media (max-width: 820px) { .fr-peek { will-change: auto; } }

@@ -11,13 +11,16 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://frown.lol/">
-<meta property="og:title" content="Frown">
+<meta property="og:title" content="Frown at bloat.">
 <meta property="og:description" content="A small browser for Linux, written in C, with a JavaScript engine of its own growing inside.">
-<meta property="og:image" content="https://frown.lol/assets/og.jpg">
+<meta property="og:image" content="https://frown.lol/assets/og.jpg?v=2">
+<meta property="og:image:alt" content="Frown at bloat: the Earth, with the Frown face in orbit around it">
+<meta property="og:site_name" content="frown.lol">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<meta name="twitter:image" content="https://frown.lol/assets/og.jpg?v=2">
+<link rel="stylesheet" href="assets/site.css?v=4">
 </head>
 <body>
 <div class="fr" data-fr>
@@ -52,9 +55,7 @@
         </ul>
       </div>
       <div class="fr-globe" aria-hidden="true">
-        <span class="fr-ring"></span>
-        <div class="fr-earth"><div class="fr-earth-map"></div><div class="fr-earth-clouds"></div></div>
-        <div class="fr-orb-y"><div class="fr-orb-x"><img class="fr-orbiter" src="assets/icons/frown.svg" alt="" width="256" height="256"></div></div>
+        <canvas class="fr-globe-canvas" data-fr-globe></canvas>
       </div>
     </div>
     <p class="fr-scroll-cue" data-fr-scroll-cue>Scroll <span>↓</span></p>
@@ -213,7 +214,7 @@
 
   <section class="fr-app is-shot-right" id="fr-ai" data-fr-chapter style="--accent: #7bd88f" aria-labelledby="fr-ai-title">
     <div class="fr-app-stage">
-      <figure class="fr-peek fr-diagram" data-fr-peek aria-hidden="true">
+      <figure class="fr-peek fr-diagram" data-fr-peek data-fr-live aria-hidden="true">
         <div class="fr-aiwin">
           <div class="fr-aibar"><span class="fr-dotrow"><i></i><i></i><i></i></span><span class="fr-pill is-site">timetable.example</span><span class="fr-lease">🤖 Assistant has the wheel · 4:52 left <b>Take back</b></span></div>
           <div class="fr-aibody">
@@ -239,8 +240,8 @@
   </section>
 
   <section class="fr-numbers" id="fr-numbers" data-fr-chapter style="--accent: #8fd3ff" aria-labelledby="fr-numbers-title">
-    <div class="fr-meteor-scene" aria-hidden="true">
-      <div class="fr-blur-earth"><div class="fr-earth"><div class="fr-earth-map"></div><div class="fr-earth-clouds"></div></div></div>
+    <div class="fr-meteor-scene" data-fr-live aria-hidden="true">
+      <canvas class="fr-blur-earth" data-fr-globe-still></canvas>
       <span class="fr-streak s1"></span><span class="fr-streak s2"></span><span class="fr-streak s3"></span><span class="fr-streak s4"></span><span class="fr-streak s5"></span>
       <div class="fr-meteor"><span class="fr-trail"></span><span class="fr-glow"></span><img class="fr-meteor-face" src="assets/icons/frown.svg" alt="" width="256" height="256"></div>
     </div>
@@ -322,6 +323,6 @@
   </footer>
   <nav class="fr-progress" data-fr-progress aria-label="Chapters"></nav>
 </div>
-<script src="assets/site.js?v=3" defer></script>
+<script src="assets/site.js?v=4" defer></script>
 </body>
 </html>

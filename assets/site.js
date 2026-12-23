@@ -5,6 +5,7 @@
   if (!root || !canvas) return;
   const ctx = canvas.getContext('2d', { alpha: true });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const narrow = matchMedia('(max-width: 820px)');
   const chapters = [...root.querySelectorAll('[data-fr-chapter]')];
   const peeks = [...root.querySelectorAll('[data-fr-peek]')];
   const progress = root.querySelector('[data-fr-progress]');
@@ -12,8 +13,12 @@
   const pointer = { x: 0, y: 0 };
   let hidden = document.hidden, frame = 0, shot = null, lastShot = -Infinity, shotTimer = 0;
 
+  let sized = { w: 0, h: 0 };
   const resize = () => {
     if (!ctx) return;
+    // iPhone fires resize as its address bar slides in and out while you scroll: ignore those.
+    if (canvas.clientWidth === sized.w && Math.abs(canvas.clientHeight - sized.h) < 160) return;
+    sized = { w: canvas.clientWidth, h: canvas.clientHeight };
     const dpr = Math.min(devicePixelRatio || 1, 1.5);
     canvas.width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
     canvas.height = Math.max(1, Math.floor(canvas.clientHeight * dpr));
@@ -48,7 +53,7 @@
   };
   // Each screenshot starts further out past its edge and settles as its section reaches the middle of the screen.
   const placePeeks = () => {
-    if (reduced) return;
+    if (reduced || narrow.matches) return;
     const vh = innerHeight;
     for (const peek of peeks) {
       const box = peek.getBoundingClientRect();
@@ -104,6 +109,128 @@
   const barState = () => bar?.classList.toggle('is-scrolled', scrollY > 40);
   addEventListener('scroll', barState, { passive: true });
   barState();
+  // CSS animations only run while their section is on screen.
+  const live = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('is-live', e.isIntersecting)));
+  root.querySelectorAll('[data-fr-live]').forEach(el => live.observe(el));
   root.classList.add('js-reveal');
   resize(); paint(performance.now()); scheduleShot();
+})();
+
+// The Earth, turning, with Frown in orbit: one canvas, drawn only while the hero is on screen,
+// at most 30 times a second. The globe is the flat map wrapped column by column onto a sphere.
+(() => {
+  const host = document.querySelector('.fr-globe');
+  const canvas = document.querySelector('[data-fr-globe]');
+  const still = document.querySelector('[data-fr-globe-still]');
+  if (!canvas && !still) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const load = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+  const TILT = -12 * Math.PI / 180, PERIOD = 14000, TURN = 40000;
+  let tex = null, face = null, layers = null, onScreen = true, frame = 0, last = 0;
+
+  // The map, its rows bent so the poles squeeze like on a ball, twice side by side so it wraps.
+  const makeTexture = (map, clouds, d) => {
+    const H = Math.max(64, Math.round(d)), W = H * 2;
+    const flat = document.createElement('canvas'); flat.width = W; flat.height = H;
+    const f = flat.getContext('2d'); f.drawImage(map, 0, 0, W, H); if (clouds) { f.globalAlpha = .85; f.drawImage(clouds, 0, 0, W, H); }
+    const t = document.createElement('canvas'); t.width = W * 2; t.height = H;
+    const g = t.getContext('2d');
+    for (let y = 0; y < H; y++) {
+      const ny = (y + .5) / H * 2 - 1, sy = (.5 + Math.asin(ny) / Math.PI) * H;
+      g.drawImage(flat, 0, Math.min(H - 1, Math.max(0, Math.floor(sy))), W, 1, 0, y, W, 1);
+      g.drawImage(flat, 0, Math.min(H - 1, Math.max(0, Math.floor(sy))), W, 1, W, y, W, 1);
+    }
+    return { c: t, W, H };
+  };
+  // Light, shade and atmosphere, drawn once per size.
+  const makeShade = r => {
+    const c = document.createElement('canvas'); c.width = c.height = Math.ceil(r * 2.6);
+    const g = c.getContext('2d'), m = c.width / 2;
+    const glow = g.createRadialGradient(m, m, r * .96, m, m, r * 1.28);
+    glow.addColorStop(0, 'rgba(110,175,255,.55)'); glow.addColorStop(1, 'rgba(60,120,255,0)');
+    g.fillStyle = glow; g.beginPath(); g.arc(m, m, r * 1.3, 0, 7); g.fill();
+    const disc = document.createElement('canvas'); disc.width = disc.height = c.width;
+    const h = disc.getContext('2d');
+    h.save(); h.beginPath(); h.arc(m, m, r, 0, 7); h.clip();
+    let gr = h.createRadialGradient(m - r * .36, m - r * .44, 0, m - r * .36, m - r * .44, r * .8);
+    gr.addColorStop(0, 'rgba(255,255,255,.30)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); h.fillStyle = gr; h.fillRect(0, 0, disc.width, disc.height);
+    gr = h.createRadialGradient(m - r * .5, m - r * .55, r * .5, m - r * .2, m - r * .25, r * 1.5);
+    gr.addColorStop(0, 'rgba(2,6,25,0)'); gr.addColorStop(.6, 'rgba(2,6,25,.35)'); gr.addColorStop(1, 'rgba(2,6,25,.9)'); h.fillStyle = gr; h.fillRect(0, 0, disc.width, disc.height);
+    gr = h.createRadialGradient(m, m, r * .82, m, m, r);
+    gr.addColorStop(0, 'rgba(150,205,255,0)'); gr.addColorStop(1, 'rgba(150,205,255,.35)'); h.fillStyle = gr; h.fillRect(0, 0, disc.width, disc.height);
+    h.restore();
+    return { glow: c, disc };
+  };
+  const drawGlobe = (g, cx, cy, r, turn, shade) => {
+    g.drawImage(shade.glow, cx - shade.glow.width / 2, cy - shade.glow.height / 2);
+    g.save(); g.beginPath(); g.arc(cx, cy, r, 0, 7); g.clip();
+    g.fillStyle = '#1d5fae'; g.fillRect(cx - r, cy - r, r * 2, r * 2);
+    const step = Math.max(1, Math.round(r / 90)), { c, W, H } = tex, u0 = (turn % 1) * W;
+    for (let x = -r; x < r; x += step) {
+      const a = Math.max(-1, Math.min(1, (x + step / 2) / r)), b = Math.max(-1, Math.min(1, (x + step * 1.5) / r));
+      const la = Math.asin(a), lb = Math.asin(b);
+      const sx = u0 + (la / (2 * Math.PI) + .25) * W, sw = Math.max(.5, (lb - la) / (2 * Math.PI) * W);
+      g.drawImage(c, sx % W, 0, sw, H, cx + x, cy - r, step + .6, r * 2);
+    }
+    g.restore();
+    g.drawImage(shade.disc, cx - shade.disc.width / 2, cy - shade.disc.height / 2);
+  };
+  const ring = (g, cx, cy, rx, ry, front) => {
+    g.save(); g.setLineDash([5, 7]); g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,214,150,.38)';
+    g.beginPath(); g.ellipse(cx, cy, rx, ry, TILT, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2); g.stroke(); g.restore();
+  };
+
+  const size = el => {
+    const dpr = Math.min(devicePixelRatio || 1, 2), w = el.clientWidth, h = el.clientHeight;
+    if (!w || !h) return null;
+    if (el.width !== Math.round(w * dpr) || el.height !== Math.round(h * dpr)) { el.width = Math.round(w * dpr); el.height = Math.round(h * dpr); }
+    const g = el.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h, dpr };
+  };
+  const paint = now => {
+    frame = 0;
+    const s = size(canvas); if (!s) return;
+    const { g, w, h, dpr } = s, gsz = w / 2, r = gsz / 2, cx = w / 2, cy = h / 2;
+    if (!layers || layers.r !== r) layers = { r, shade: makeShade(r) };
+    const a = reduced ? .9 : (now % PERIOD) / PERIOD * Math.PI * 2;
+    const ox = Math.sin(a) * gsz * .82, oy = Math.cos(a) * gsz * .14;
+    const px = cx + ox * Math.cos(TILT) - oy * Math.sin(TILT), py = cy + ox * Math.sin(TILT) + oy * Math.cos(TILT);
+    const fs = gsz * .24 * (.95 + .17 * Math.cos(a)), front = Math.cos(a) > 0;
+    const dot = () => {
+      const halo = g.createRadialGradient(px, py, fs * .3, px, py, fs * .85);
+      halo.addColorStop(0, 'rgba(255,190,80,.55)'); halo.addColorStop(1, 'rgba(255,190,80,0)');
+      g.fillStyle = halo; g.beginPath(); g.arc(px, py, fs * .85, 0, 7); g.fill();
+      g.drawImage(face, px - fs / 2, py - fs / 2, fs, fs);
+    };
+    g.clearRect(0, 0, w, h);
+    ring(g, cx, cy, gsz * .82, gsz * .14, false);
+    if (!front && face) dot();
+    drawGlobe(g, cx, cy, r, reduced ? .3 : now / TURN, layers.shade);
+    ring(g, cx, cy, gsz * .82, gsz * .14, true);
+    if (front && face) dot();
+    if (!reduced) schedule();
+  };
+  function schedule() {
+    if (frame || !onScreen || document.hidden || !canvas) return;
+    frame = requestAnimationFrame(now => { if (now - last < 32) { frame = 0; schedule(); return; } last = now; paint(now); });
+  }
+  const paintStill = () => {
+    const s = still && size(still); if (!s) return;
+    const r = s.w / 2; s.g.clearRect(0, 0, s.w, s.h);
+    drawGlobe(s.g, r, r, r * .86, .55, makeShade(r * .86));
+  };
+
+  Promise.all([load('assets/art/earth-map.svg'), load('assets/art/clouds.svg'), load('assets/icons/frown.svg')]).then(([map, clouds, f]) => {
+    if (!map) return;
+    face = f;
+    tex = makeTexture(map, clouds, Math.min(900, Math.max(canvas ? canvas.clientWidth : 0, still ? still.clientWidth : 0) * Math.min(devicePixelRatio || 1, 2)));
+    if (canvas) {
+      host?.classList.add('is-drawn');
+      new IntersectionObserver(es => { onScreen = es[0].isIntersecting; schedule(); }).observe(canvas);
+      document.addEventListener('visibilitychange', schedule);
+      paint(performance.now());
+    }
+    paintStill();
+    let lastW = innerWidth;
+    addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; layers = null; paintStill(); if (canvas) paint(performance.now()); }, { passive: true });
+  });
 })();
