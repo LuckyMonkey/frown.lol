@@ -205,6 +205,7 @@ a { color: #ffcf7a; }
 .fr .fr-menu a.is-here { color: #ffd166; }
 .fr .fr-menu a.fr-menu-out { margin-top: .3rem; border-top: 1px solid rgba(255, 255, 255, .08); border-radius: 0; }
 .fr-menu-out img { width: 18px; height: 18px; }
+.fr .fr-menu a.fr-menu-out.is-next { margin-top: 0; border-top: 0; }
 .fr-share { margin-top: 0; border-top: 1px solid rgba(255, 255, 255, .08); border-radius: 0 0 9px 9px; color: #ffd166; }
 @media (max-width: 640px) {
   .fr-bar { gap: .4rem; }
