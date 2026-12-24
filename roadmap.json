@@ -11,7 +11,7 @@
       ["Bookmarks sync", "done"], ["Frown to Frown link", "next"], ["Page objects", "next"], ["Frown Anywhere", "next"],
       ["All in one Frown", "next"]]},
     {"name": "AI", "color": "#7bd88f", "stops": [
-      ["Headless captures", "done"], ["AI sees your page", "next"], ["Hand over, take back", "next"],
+      ["Headless captures", "done"], ["AI sees your page", "done"], ["Hand over, take back", "next"],
       ["Three AIs, one Frown", "next"], ["All in one Frown", "next"]]}
   ]
 }
