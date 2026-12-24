@@ -7,7 +7,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const narrow = matchMedia('(max-width: 820px)');
   const chapters = [...root.querySelectorAll('[data-fr-chapter]')];
-  const peeks = [...root.querySelectorAll('[data-fr-peek]')];
+  const livePeeks = new Set();
   const progress = root.querySelector('[data-fr-progress]');
   const stars = [];
   const pointer = { x: 0, y: 0 };
@@ -55,7 +55,7 @@
   const placePeeks = () => {
     if (reduced || narrow.matches) return;
     const vh = innerHeight;
-    for (const peek of peeks) {
+    for (const peek of livePeeks) {                // only the sections near the screen: no layout reads for the rest
       const box = peek.getBoundingClientRect();
       if (box.bottom < -vh || box.top > vh * 2) continue;
       const progressIn = Math.max(-1, Math.min(1, (box.top + box.height / 2 - vh / 2) / vh));
@@ -173,10 +173,15 @@
   };
   share?.addEventListener('click', doShare);
   root.querySelector('[data-fr-share-quick]')?.addEventListener('click', () => { setMenu(true); doShare(); });
-  // CSS animations only run while their section is on screen.
-  const live = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('is-live', e.isIntersecting)));
-  root.querySelectorAll('[data-fr-live]').forEach(el => live.observe(el));
+  // CSS animations only run while their section is on screen (or about to be), and the screenshots only move then.
+  const live = new IntersectionObserver(entries => entries.forEach(e => {
+    e.target.classList.toggle('is-live', e.isIntersecting);
+    e.target.querySelectorAll('[data-fr-peek]').forEach(p => e.isIntersecting ? livePeeks.add(p) : livePeeks.delete(p));
+  }), { rootMargin: '25% 0px' });
+  root.querySelectorAll('main > section, [data-fr-live]').forEach(el => live.observe(el));
+  root.classList.add('js-live');
   root.classList.add('js-reveal');
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-ready')));
   resize(); paint(performance.now()); scheduleShot();
 })();
 
