@@ -12,16 +12,18 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Frown">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://frown.lol/">
+<meta property="og:url" content="http://frown.lol/">
 <meta property="og:title" content="Bloat makes us frown.">
 <meta property="og:description" content="A small browser for Linux, written in C, with a JavaScript engine of its own growing inside.">
-<meta property="og:image" content="https://frown.lol/assets/og.jpg?v=4">
+<!-- http until GitHub issues the frown.lol certificate: chat apps fetch this picture, and a failing https address means no card. Switch back to https with HTTPS enforcement. -->
+<meta property="og:image" content="http://frown.lol/assets/og.jpg?v=4">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="Bloat makes us frown: the Earth, with the Frown face in orbit around it">
 <meta property="og:site_name" content="frown.lol">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://frown.lol/assets/og.jpg?v=4">
+<meta name="twitter:image" content="http://frown.lol/assets/og.jpg?v=4">
 <style>
 /* frown.lol: the look of the fridge's Beyond page (dark sky, peeking screenshots, transit roadmap), in Frown's colours. */
 /* Beyond: the fridge's native programs. Dark sky, oversized screenshots that peek in from the page's edges. */
@@ -184,41 +186,62 @@ a { color: #ffcf7a; }
 .fr-skip { position: absolute; left: 1rem; top: -4rem; z-index: 9; padding: .6rem 1rem; border-radius: 999px; background: #ffb45c; color: #05070f; font-weight: 750; }
 .fr-skip:focus { top: 1rem; }
 
-/* Top bar: the face, the name, the chapters. */
 /* The top bar is Frown's own (owner 2026-12-23): floating dark "ghost" shapes with a bevel, no full-width strip. The
    face and Frown; the address as Frown's pills (https, the site, the chapter you are in); a menu with the chapters and
    Share. */
-.fr-bar { position: fixed; z-index: 6; inset: 0 0 auto; display: flex; align-items: center; gap: .6rem; padding: .7rem clamp(.7rem, 3vw, 2rem); pointer-events: none; }
-.fr-ghost { pointer-events: auto; display: inline-flex; align-items: center; height: 2.5rem; padding: 0 .55rem; border-radius: 13px;
-  background: rgba(18, 21, 32, .62); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), inset 0 -1px 0 rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .05), 0 8px 24px rgba(0, 0, 0, .35);
-  transition: background .3s ease; }
-.fr-bar.is-scrolled .fr-ghost { background: rgba(14, 16, 26, .82); }
-.fr .fr-brand, .fr .fr-brand:visited { gap: .5rem; padding-right: .8rem; color: #fff; font-weight: 800; font-size: 1.02rem; letter-spacing: -.02em; text-decoration: none; }
-.fr-brand img { width: 24px; height: 24px; }
-.fr .fr-address, .fr .fr-address:visited { flex: 0 1 auto; min-width: 0; gap: .3rem; margin: 0 auto; padding: 0 .4rem; text-decoration: none; }
-.fr-address .fr-pill { display: inline-flex; align-items: center; gap: .3rem; height: 1.6rem; padding: 0 .65rem; border-radius: 999px; font-size: .82rem; font-weight: 750; color: #07101f; white-space: nowrap; }
-.fr-address .fr-pill.is-site { font-weight: 850; }
+.fr-bar { --gh: #050507; --gh-top: #1b1b1e; position: fixed; z-index: 6; inset: 0 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; pointer-events: none; }
+/* A ghost: solid near-black, flat where it meets the screen's top edge, rounded where it floats, flaring out of the
+   edge with concave fillets (the ::before / ::after); light falls from the edge (the bevel) and a thin rim catches it. */
+.fr-ghost { position: relative; pointer-events: auto; display: inline-flex; align-items: center; gap: .3rem; height: 2.6rem; padding: 0 .7rem; border-radius: 0 0 18px 18px;
+  background: linear-gradient(rgba(255, 255, 255, .10), rgba(255, 255, 255, .02) 55%, rgba(255, 255, 255, 0)) var(--gh);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .16), inset 1px 0 0 rgba(255, 255, 255, .06), inset -1px 0 0 rgba(255, 255, 255, .06), 0 6px 16px rgba(0, 0, 0, .4); }
+.fr-ghost::before, .fr-ghost::after { content: ""; position: absolute; top: 0; width: 12px; height: 12px; }
+.fr-ghost::before { right: 100%; background: radial-gradient(circle at 0 100%, transparent 11.5px, var(--gh-top) 12px); }
+.fr-ghost::after { left: 100%; background: radial-gradient(circle at 100% 100%, transparent 11.5px, var(--gh-top) 12px); }
+/* The corner ghosts sit in the screen's corners: flat on the side edge too, flaring down it. */
+.fr-ghost.is-left { border-radius: 0 0 18px 0; padding-left: .8rem; }
+.fr-ghost.is-left::before { right: auto; left: 0; top: 100%; background: radial-gradient(circle at 100% 100%, transparent 11.5px, var(--gh) 12px); }
+.fr-ghost.is-right { border-radius: 0 0 0 18px; padding-right: .7rem; }
+.fr-ghost.is-right::after { left: auto; right: 0; top: 100%; background: radial-gradient(circle at 0 100%, transparent 11.5px, var(--gh) 12px); }
+.fr .fr-brand, .fr .fr-brand:visited { display: inline-flex; align-items: center; gap: .45rem; margin-right: .35rem; color: #fff; font-weight: 800; font-size: .98rem; letter-spacing: -.01em; text-decoration: none; }
+.fr-brand img { width: 22px; height: 22px; }
+.fr-gbtn { display: grid; place-content: center; width: 1.9rem; height: 1.9rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #e8ecfa; cursor: pointer; }
+.fr-gbtn.is-round { background: #1a1b21; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07); }
+.fr-gbtn:hover, .fr-gbtn:focus-visible { background: #2a2c35; color: #fff; }
+.fr-gbtn:disabled { opacity: .4; cursor: default; }
+/* The address: pills straight on the page, no box, a little below the edge, like Frown's. */
+.fr-address { pointer-events: auto; flex: 0 1 auto; display: flex; align-items: center; gap: .35rem; min-width: 0; margin-top: .55rem; }
+.fr-ghost { flex: none; }
+.fr-address .fr-pill.is-site { flex: none; }
+.fr-address .fr-pill, .fr .fr-address a.fr-pill:visited { display: inline-flex; align-items: center; gap: .3rem; height: 1.65rem; padding: 0 .75rem; border-radius: 999px; font-size: .84rem; font-weight: 800; color: #17122b; white-space: nowrap; text-decoration: none; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
 .fr-address .fr-pill.is-path { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.fr-menu-wrap { position: relative; padding: 0 .3rem; }
-.fr-menu-btn { display: grid; place-content: center; gap: 4px; width: 2.1rem; height: 2.1rem; border: 0; border-radius: 9px; background: transparent; cursor: pointer; }
-.fr-menu-btn span { display: block; width: 18px; height: 2px; border-radius: 2px; background: #e8ecfa; transition: transform .2s ease, opacity .2s ease; }
-.fr-menu-btn:hover, .fr-menu-btn:focus-visible { background: rgba(255, 255, 255, .08); }
-.fr-menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.fr-address .fr-caret { margin-left: .1rem; }
+.fr-address .fr-pill.is-http { background: #d9d4e6; }
+@media (max-width: 640px) { .fr-bar .fr-address .fr-pill.is-http .fr-pill-word { display: inline; } }
+.fr-address a.fr-pill:hover { filter: brightness(1.06); }
+.fr-menu-btn { gap: 3px; }
+.fr-menu-btn span { display: block; width: 14px; height: 2px; border-radius: 2px; background: #e8ecfa; transition: transform .2s ease, opacity .2s ease; }
+.fr-menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
 .fr-menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.fr-menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-.fr-menu { position: absolute; right: 0; top: calc(100% + .5rem); min-width: 13rem; display: grid; padding: .4rem; border-radius: 14px;
-  background: rgba(14, 16, 26, .94); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 0 0 1px rgba(255, 255, 255, .06), 0 18px 50px rgba(0, 0, 0, .55); }
+.fr-menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+.fr-menu { position: absolute; right: .4rem; top: calc(100% + .6rem); min-width: 13rem; display: grid; padding: .4rem; border-radius: 14px;
+  background: var(--gh); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 0 0 1px rgba(255, 255, 255, .06), 0 18px 50px rgba(0, 0, 0, .55); }
 .fr-menu[hidden] { display: none; }
 .fr .fr-menu a, .fr .fr-menu a:visited, .fr-share { display: flex; align-items: center; gap: .5rem; padding: .6rem .8rem; border: 0; border-radius: 9px; background: none; color: #dfe6fb; font: 650 .95rem/1.2 inherit; text-align: left; text-decoration: none; cursor: pointer; }
 .fr .fr-menu a:hover, .fr .fr-menu a:focus-visible, .fr-share:hover, .fr-share:focus-visible { background: rgba(255, 255, 255, .08); color: #fff; }
 .fr .fr-menu a.is-here { color: #ffd166; }
 .fr-share { margin-top: .3rem; border-top: 1px solid rgba(255, 255, 255, .08); border-radius: 0 0 9px 9px; color: #ffd166; }
 @media (max-width: 640px) {
-  .fr .fr-brand { padding-right: .55rem; font-size: 0; gap: 0; }
-  .fr-address .fr-pill.is-https { padding: 0 .45rem; font-size: 0; gap: 0; }
-  .fr-address .fr-pill { font-size: .78rem; padding: 0 .55rem; }
+  .fr-bar { gap: .4rem; }
+  .fr-ghost { height: 2.4rem; padding: 0 .5rem; }
+  .fr-ghost.is-left { padding-left: .6rem; }
+  .fr-ghost [data-fr-back], .fr-ghost [data-fr-fwd], .fr-ghost [data-fr-reload], .fr-ghost [data-fr-share-quick] { display: none; }
+  .fr .fr-brand { margin-right: 0; font-size: .92rem; }
+  .fr-address { gap: .25rem; margin-top: .5rem; }
+  .fr-address .fr-pill { height: 1.5rem; padding: 0 .55rem; font-size: .76rem; }
+  .fr-address .fr-pill.is-https .fr-pill-word, .fr-address .fr-caret { display: none; }
+  .fr-address .fr-pill.is-https { padding: 0 .45rem; }
+}
 }
 
 /* The horizon is a sunrise, and the sun is Frown's face. */
@@ -437,21 +460,34 @@ a { color: #ffcf7a; }
   <a class="fr-skip" href="#fr-browser">Skip to the browser</a>
   <canvas class="fr-stars" data-fr-stars aria-hidden="true"></canvas>
 
+  <!-- Frown's own bar, 1:1 (owner 2026-12-23): solid ghost shapes grown out of the top edge (face, Frown, back /
+       forward / reload on the left; share and the menu on the right), and the address as pills floating on the page,
+       no box behind them. The address is real: it follows the chapter on screen and every path is a page. -->
   <header class="fr-bar" data-fr-bar>
-    <a class="fr-ghost fr-brand" href="#top"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLSBGcm93bidzIGFwcCBpY29uOiB0aGUgeWVsbG93IGZyb3duaW5nIGZhY2UgKFUrMjYzOSkgdGhlIHdpbmRvdyB0aXRsZSBkcmF3cywgYXMgYSBmaWxsZWQgZmFjZSBzbyBpdCByZWFkcyBhdCAxNiBweC4gLS0+CjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgdmlld0JveD0iMCAwIDI1NiAyNTYiPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJmYWNlIiBjeD0iMC40MiIgY3k9IjAuMzYiIHI9IjAuNyI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZGM2YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNyIgc3RvcC1jb2xvcj0iI2Y5Yzc0MCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlOWE5MjMiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjEyOCIgY3k9IjEyOCIgcj0iMTE0IiBmaWxsPSJ1cmwoI2ZhY2UpIiBzdHJva2U9IiNhODcyMGYiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxlbGxpcHNlIGN4PSI4OCIgY3k9IjEwMiIgcng9IjE1IiByeT0iMjIiIGZpbGw9IiMzYjJhMGUiLz4KICA8ZWxsaXBzZSBjeD0iMTY4IiBjeT0iMTAyIiByeD0iMTUiIHJ5PSIyMiIgZmlsbD0iIzNiMmEwZSIvPgogIDxwYXRoIGQ9Ik0gNzQgMTkyIFEgMTI4IDEzOCAxODIgMTkyIiBmaWxsPSJub25lIiBzdHJva2U9IiMzYjJhMGUiIHN0cm9rZS13aWR0aD0iMTciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" alt="" width="24" height="24">Frown</a>
-    <a class="fr-ghost fr-address" href="#top" aria-label="frown.lol, back to the top">
-      <span class="fr-pill is-https" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h.5a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h.5zm1.6 0h3.8V5a1.9 1.9 0 0 0-3.8 0v2z" fill="currentColor"/></svg>https</span><span class="fr-pill is-site">frown.lol</span><span class="fr-pill is-path" data-fr-path hidden></span>
-    </a>
-    <div class="fr-ghost fr-menu-wrap">
-      <button class="fr-menu-btn" type="button" aria-expanded="false" aria-controls="fr-menu" aria-label="Sections and share" data-fr-menu-btn><span></span><span></span><span></span></button>
+    <div class="fr-ghost is-left">
+      <a class="fr-brand" href="/"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLSBGcm93bidzIGFwcCBpY29uOiB0aGUgeWVsbG93IGZyb3duaW5nIGZhY2UgKFUrMjYzOSkgdGhlIHdpbmRvdyB0aXRsZSBkcmF3cywgYXMgYSBmaWxsZWQgZmFjZSBzbyBpdCByZWFkcyBhdCAxNiBweC4gLS0+CjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgdmlld0JveD0iMCAwIDI1NiAyNTYiPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJmYWNlIiBjeD0iMC40MiIgY3k9IjAuMzYiIHI9IjAuNyI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZGM2YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNyIgc3RvcC1jb2xvcj0iI2Y5Yzc0MCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlOWE5MjMiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjEyOCIgY3k9IjEyOCIgcj0iMTE0IiBmaWxsPSJ1cmwoI2ZhY2UpIiBzdHJva2U9IiNhODcyMGYiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxlbGxpcHNlIGN4PSI4OCIgY3k9IjEwMiIgcng9IjE1IiByeT0iMjIiIGZpbGw9IiMzYjJhMGUiLz4KICA8ZWxsaXBzZSBjeD0iMTY4IiBjeT0iMTAyIiByeD0iMTUiIHJ5PSIyMiIgZmlsbD0iIzNiMmEwZSIvPgogIDxwYXRoIGQ9Ik0gNzQgMTkyIFEgMTI4IDEzOCAxODIgMTkyIiBmaWxsPSJub25lIiBzdHJva2U9IiMzYjJhMGUiIHN0cm9rZS13aWR0aD0iMTciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" alt="" width="22" height="22">Frown</a>
+      <button class="fr-gbtn is-round" type="button" aria-label="Back" data-fr-back><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="fr-gbtn is-round" type="button" aria-label="Forward" data-fr-fwd><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="fr-gbtn" type="button" aria-label="Reload" data-fr-reload><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M12.6 6.2A5 5 0 1 0 13 9M13 3v3.4H9.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <nav class="fr-address" aria-label="Address">
+      <span class="fr-pill is-https" title="Secure connection"><svg viewBox="0 0 16 16" width="11" height="11"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h.5a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h.5zm1.6 0h3.8V5a1.9 1.9 0 0 0-3.8 0v2z" fill="currentColor"/></svg><span class="fr-pill-word">https</span><svg class="fr-caret" viewBox="0 0 10 10" width="8" height="8" aria-hidden="true"><path d="M1 3h8L5 7.5z" fill="currentColor"/></svg></span>
+      <a class="fr-pill is-site" href="/">frown.lol</a>
+      <a class="fr-pill is-path" href="/" data-fr-path hidden></a>
+    </nav>
+    <div class="fr-ghost is-right fr-menu-wrap">
+      <button class="fr-gbtn is-round" type="button" aria-label="Share this page" data-fr-share-quick><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1l3.2 3.2-1.1 1.1L8.8 4v6.5H7.2V4L5.9 5.3 4.8 4.2zM3 8h2v1.5H3.5v4h9v-4H11V8h2a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="currentColor"/></svg></button>
+      <button class="fr-gbtn is-round fr-menu-btn" type="button" aria-expanded="false" aria-controls="fr-menu" aria-label="Sections and share" data-fr-menu-btn><span></span><span></span><span></span></button>
       <nav class="fr-menu" id="fr-menu" aria-label="Sections" data-fr-menu hidden>
-        <a href="#fr-browser" data-path="the-browser">The browser</a>
-        <a href="#fr-look" data-path="the-look">The look</a>
-        <a href="#fr-mini" data-path="mini">Mini</a>
-        <a href="#fr-v9" data-path="v9">V9</a>
-        <a href="#fr-objects" data-path="objects">What's next</a>
-        <a href="#fr-numbers" data-path="numbers">Numbers</a>
-        <a href="#fr-roadmap" data-path="roadmap">Roadmap</a>
+        <a href="/the-browser" data-target="fr-browser" data-path="the-browser">The browser</a>
+        <a href="/the-look" data-target="fr-look" data-path="the-look">The look</a>
+        <a href="/mini" data-target="fr-mini" data-path="mini">Mini</a>
+        <a href="/v9" data-target="fr-v9" data-path="v9">V9</a>
+        <a href="/objects" data-target="fr-objects" data-path="objects">What's next</a>
+        <a href="/f2f" data-target="fr-f2f" data-path="f2f">F2F</a>
+        <a href="/ai" data-target="fr-ai" data-path="ai">AI</a>
+        <a href="/numbers" data-target="fr-numbers" data-path="numbers">Numbers</a>
+        <a href="/roadmap" data-target="fr-roadmap" data-path="roadmap">Roadmap</a>
         <button type="button" class="fr-share" data-fr-share><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1l3.2 3.2-1.1 1.1L8.8 4v6.5H7.2V4L5.9 5.3 4.8 4.2zM3 8h2v1.5H3.5v4h9v-4H11V8h2a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="currentColor"/></svg><span data-fr-share-label>Share this page</span></button>
       </nav>
     </div>
@@ -485,7 +521,7 @@ a { color: #ffcf7a; }
       </figure>
       <div class="fr-app-copy">
         <p class="fr-kicker">A browser · C and GTK <span class="fr-status">Not released yet</span></p>
-        <h2 id="fr-browser-title"><span class="fr-app-name">Frown</span> Heavy browsers make us frown.</h2>
+        <h2 id="fr-browser-title"><span class="fr-app-name">Light</span> Heavy browsers make us frown.</h2>
         <p class="fr-app-intro">Made for a 4 GB laptop. Your sites are apps on a plate, and the ones you aren't using are put away until you come back.</p>
         <ul class="fr-frownlines" aria-label="What makes us frown">
           <li><b><em>Bloat</em> makes us frown.</b> About half of Chrome's memory with one page open.</li>
@@ -530,7 +566,7 @@ a { color: #ffcf7a; }
       </figure>
       <div class="fr-app-copy">
         <p class="fr-kicker">The look · Ghost toolbar <span class="fr-status">Used every day</span></p>
-        <h2 id="fr-look-title"><span class="fr-app-name">Frown</span> Clutter makes us frown.</h2>
+        <h2 id="fr-look-title"><span class="fr-app-name">Ghost toolbar</span> Clutter makes us frown.</h2>
         <p class="fr-app-intro">The page fills the window. The controls float in small dark shapes, fade while you read, and come back when you reach for the top.</p>
         <ul class="fr-frownlines" aria-label="What makes us frown">
           <li><b><em>A hundred tabs</em> make us frown.</b> Your sites are apps on a plate; the idle ones cost almost nothing.</li>
@@ -877,16 +913,49 @@ a { color: #ffcf7a; }
   });
   const reveal = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); }), { threshold: .15 });
   chapters.forEach(c => reveal.observe(c));
-  // The bar's path pill names the chapter on screen, as Frown's address shows the path.
+  // The address is real (owner 2026-12-23): the path pill and the browser's own address follow the chapter on screen,
+  // and every path is a page (the-browser.html etc. send you to that chapter), so a copied address works.
   const pathPill = root.querySelector('[data-fr-path]');
   const menuLinks = [...root.querySelectorAll('[data-fr-menu] a[data-path]')];
+  const real = /^https?:$/.test(location.protocol);
+  if (location.protocol === 'http:') {              // the lock pill tells the truth: no lock until the site has its certificate
+    const tls = root.querySelector('.fr-pill.is-https');
+    tls?.classList.add('is-http'); tls?.querySelector('svg')?.remove();
+    const word = tls?.querySelector('.fr-pill-word'); if (word) word.textContent = 'http';
+    tls?.setAttribute('title', 'Not secure yet: the certificate is on its way');
+  }
   const showPath = id => {
-    const link = menuLinks.find(a => a.getAttribute('href') === '#' + id);
+    const link = menuLinks.find(a => a.dataset.target === id);
     menuLinks.forEach(a => a.classList.toggle('is-here', a === link));
-    if (!pathPill) return;
-    pathPill.hidden = !link;
-    if (link) pathPill.textContent = '/' + link.dataset.path;
+    const path = link ? '/' + link.dataset.path : '/';
+    if (pathPill) { pathPill.hidden = !link; pathPill.textContent = path; pathPill.href = path; }
+    if (real && location.pathname + location.hash !== path) { try { history.replaceState(null, '', path); } catch (e) {} }
   };
+  const goTo = (id, push) => {
+    const el = id ? document.getElementById(id) : document.getElementById('top');
+    if (!el) return false;
+    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const link = menuLinks.find(a => a.dataset.target === id);
+    if (push && real) { try { history.pushState(null, '', link ? '/' + link.dataset.path : '/'); } catch (e) {} }
+    return true;
+  };
+  const idFor = path => { const l = menuLinks.find(a => '/' + a.dataset.path === path.replace(/\/$/, '')); return l ? l.dataset.target : ''; };
+  root.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="/"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    const path = new URL(a.href).pathname;
+    if (path !== '/' && !idFor(path)) return;
+    e.preventDefault();
+    goTo(idFor(path), true);
+  });
+  addEventListener('popstate', () => goTo(idFor(location.pathname), false));
+  if (/^#fr-/.test(location.hash)) {           // arrived from a chapter page (/the-browser -> /#fr-browser)
+    const id = location.hash.slice(1);
+    requestAnimationFrame(() => { document.getElementById(id)?.scrollIntoView(); showPath(id); });
+  }
+  root.querySelector('[data-fr-back]')?.addEventListener('click', () => history.back());
+  root.querySelector('[data-fr-fwd]')?.addEventListener('click', () => history.forward());
+  root.querySelector('[data-fr-reload]')?.addEventListener('click', () => location.reload());
   const current = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
     dots.forEach((d, i) => d.classList.toggle('is-current', chapters[i] === e.target));
@@ -904,11 +973,6 @@ a { color: #ffcf7a; }
     if (hidden) { cancelAnimationFrame(frame); frame = 0; clearTimeout(shotTimer); shotTimer = 0; }
     else { schedule(); scheduleShot(); }
   });
-  // The top bar gets its glass once the page has moved.
-  const bar = root.querySelector('[data-fr-bar]');
-  const barState = () => bar?.classList.toggle('is-scrolled', scrollY > 40);
-  addEventListener('scroll', barState, { passive: true });
-  barState();
   // The menu: the chapters and Share. Closes on a choice, Escape or a click elsewhere.
   const menuBtn = root.querySelector('[data-fr-menu-btn]'), menu = root.querySelector('[data-fr-menu]');
   const setMenu = open => { if (!menu) return; menu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); };
@@ -917,8 +981,8 @@ a { color: #ffcf7a; }
   document.addEventListener('click', e => { if (menu && !menu.hidden && !e.target.closest('.fr-menu-wrap')) setMenu(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
   const share = root.querySelector('[data-fr-share]'), shareLabel = root.querySelector('[data-fr-share-label]');
-  share?.addEventListener('click', async () => {
-    const data = { title: 'Frown', text: 'Bloat makes us frown.', url: 'https://frown.lol/' };
+  const doShare = async () => {
+    const data = { title: 'Frown', text: 'Bloat makes us frown.', url: location.origin.replace(/^file:.*/, 'http://frown.lol') + (pathPill && !pathPill.hidden ? pathPill.textContent : '/') };
     try {
       if (navigator.share) { await navigator.share(data); setMenu(false); return; }
       await navigator.clipboard.writeText(data.url);
@@ -928,7 +992,9 @@ a { color: #ffcf7a; }
       shareLabel.textContent = 'frown.lol';
     }
     setTimeout(() => { shareLabel.textContent = 'Share this page'; }, 2200);
-  });
+  };
+  share?.addEventListener('click', doShare);
+  root.querySelector('[data-fr-share-quick]')?.addEventListener('click', () => { setMenu(true); doShare(); });
   // CSS animations only run while their section is on screen.
   const live = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('is-live', e.isIntersecting)));
   root.querySelectorAll('[data-fr-live]').forEach(el => live.observe(el));

@@ -11,16 +11,18 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Frown">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://frown.lol/">
+<meta property="og:url" content="http://frown.lol/">
 <meta property="og:title" content="Bloat makes us frown.">
 <meta property="og:description" content="A small browser for Linux, written in C, with a JavaScript engine of its own growing inside.">
-<meta property="og:image" content="https://frown.lol/assets/og.jpg?v=4">
+<!-- http until GitHub issues the frown.lol certificate: chat apps fetch this picture, and a failing https address means no card. Switch back to https with HTTPS enforcement. -->
+<meta property="og:image" content="http://frown.lol/assets/og.jpg?v=4">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="Bloat makes us frown: the Earth, with the Frown face in orbit around it">
 <meta property="og:site_name" content="frown.lol">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://frown.lol/assets/og.jpg?v=4">
+<meta name="twitter:image" content="http://frown.lol/assets/og.jpg?v=4">
 <link rel="stylesheet" href="assets/site.css?v=10">
 </head>
 <body>
@@ -28,21 +30,34 @@
   <a class="fr-skip" href="#fr-browser">Skip to the browser</a>
   <canvas class="fr-stars" data-fr-stars aria-hidden="true"></canvas>
 
+  <!-- Frown's own bar, 1:1 (owner 2026-12-23): solid ghost shapes grown out of the top edge (face, Frown, back /
+       forward / reload on the left; share and the menu on the right), and the address as pills floating on the page,
+       no box behind them. The address is real: it follows the chapter on screen and every path is a page. -->
   <header class="fr-bar" data-fr-bar>
-    <a class="fr-ghost fr-brand" href="#top"><img src="assets/icons/frown.svg" alt="" width="24" height="24">Frown</a>
-    <a class="fr-ghost fr-address" href="#top" aria-label="frown.lol, back to the top">
-      <span class="fr-pill is-https" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h.5a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h.5zm1.6 0h3.8V5a1.9 1.9 0 0 0-3.8 0v2z" fill="currentColor"/></svg>https</span><span class="fr-pill is-site">frown.lol</span><span class="fr-pill is-path" data-fr-path hidden></span>
-    </a>
-    <div class="fr-ghost fr-menu-wrap">
-      <button class="fr-menu-btn" type="button" aria-expanded="false" aria-controls="fr-menu" aria-label="Sections and share" data-fr-menu-btn><span></span><span></span><span></span></button>
+    <div class="fr-ghost is-left">
+      <a class="fr-brand" href="/"><img src="assets/icons/frown.svg" alt="" width="22" height="22">Frown</a>
+      <button class="fr-gbtn is-round" type="button" aria-label="Back" data-fr-back><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="fr-gbtn is-round" type="button" aria-label="Forward" data-fr-fwd><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="fr-gbtn" type="button" aria-label="Reload" data-fr-reload><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M12.6 6.2A5 5 0 1 0 13 9M13 3v3.4H9.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <nav class="fr-address" aria-label="Address">
+      <span class="fr-pill is-https" title="Secure connection"><svg viewBox="0 0 16 16" width="11" height="11"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h.5a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h.5zm1.6 0h3.8V5a1.9 1.9 0 0 0-3.8 0v2z" fill="currentColor"/></svg><span class="fr-pill-word">https</span><svg class="fr-caret" viewBox="0 0 10 10" width="8" height="8" aria-hidden="true"><path d="M1 3h8L5 7.5z" fill="currentColor"/></svg></span>
+      <a class="fr-pill is-site" href="/">frown.lol</a>
+      <a class="fr-pill is-path" href="/" data-fr-path hidden></a>
+    </nav>
+    <div class="fr-ghost is-right fr-menu-wrap">
+      <button class="fr-gbtn is-round" type="button" aria-label="Share this page" data-fr-share-quick><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1l3.2 3.2-1.1 1.1L8.8 4v6.5H7.2V4L5.9 5.3 4.8 4.2zM3 8h2v1.5H3.5v4h9v-4H11V8h2a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="currentColor"/></svg></button>
+      <button class="fr-gbtn is-round fr-menu-btn" type="button" aria-expanded="false" aria-controls="fr-menu" aria-label="Sections and share" data-fr-menu-btn><span></span><span></span><span></span></button>
       <nav class="fr-menu" id="fr-menu" aria-label="Sections" data-fr-menu hidden>
-        <a href="#fr-browser" data-path="the-browser">The browser</a>
-        <a href="#fr-look" data-path="the-look">The look</a>
-        <a href="#fr-mini" data-path="mini">Mini</a>
-        <a href="#fr-v9" data-path="v9">V9</a>
-        <a href="#fr-objects" data-path="objects">What's next</a>
-        <a href="#fr-numbers" data-path="numbers">Numbers</a>
-        <a href="#fr-roadmap" data-path="roadmap">Roadmap</a>
+        <a href="/the-browser" data-target="fr-browser" data-path="the-browser">The browser</a>
+        <a href="/the-look" data-target="fr-look" data-path="the-look">The look</a>
+        <a href="/mini" data-target="fr-mini" data-path="mini">Mini</a>
+        <a href="/v9" data-target="fr-v9" data-path="v9">V9</a>
+        <a href="/objects" data-target="fr-objects" data-path="objects">What's next</a>
+        <a href="/f2f" data-target="fr-f2f" data-path="f2f">F2F</a>
+        <a href="/ai" data-target="fr-ai" data-path="ai">AI</a>
+        <a href="/numbers" data-target="fr-numbers" data-path="numbers">Numbers</a>
+        <a href="/roadmap" data-target="fr-roadmap" data-path="roadmap">Roadmap</a>
         <button type="button" class="fr-share" data-fr-share><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1l3.2 3.2-1.1 1.1L8.8 4v6.5H7.2V4L5.9 5.3 4.8 4.2zM3 8h2v1.5H3.5v4h9v-4H11V8h2a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="currentColor"/></svg><span data-fr-share-label>Share this page</span></button>
       </nav>
     </div>
@@ -76,7 +91,7 @@
       </figure>
       <div class="fr-app-copy">
         <p class="fr-kicker">A browser · C and GTK <span class="fr-status">Not released yet</span></p>
-        <h2 id="fr-browser-title"><span class="fr-app-name">Frown</span> Heavy browsers make us frown.</h2>
+        <h2 id="fr-browser-title"><span class="fr-app-name">Light</span> Heavy browsers make us frown.</h2>
         <p class="fr-app-intro">Made for a 4 GB laptop. Your sites are apps on a plate, and the ones you aren't using are put away until you come back.</p>
         <ul class="fr-frownlines" aria-label="What makes us frown">
           <li><b><em>Bloat</em> makes us frown.</b> About half of Chrome's memory with one page open.</li>
@@ -121,7 +136,7 @@
       </figure>
       <div class="fr-app-copy">
         <p class="fr-kicker">The look · Ghost toolbar <span class="fr-status">Used every day</span></p>
-        <h2 id="fr-look-title"><span class="fr-app-name">Frown</span> Clutter makes us frown.</h2>
+        <h2 id="fr-look-title"><span class="fr-app-name">Ghost toolbar</span> Clutter makes us frown.</h2>
         <p class="fr-app-intro">The page fills the window. The controls float in small dark shapes, fade while you read, and come back when you reach for the top.</p>
         <ul class="fr-frownlines" aria-label="What makes us frown">
           <li><b><em>A hundred tabs</em> make us frown.</b> Your sites are apps on a plate; the idle ones cost almost nothing.</li>

@@ -91,16 +91,49 @@
   });
   const reveal = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); }), { threshold: .15 });
   chapters.forEach(c => reveal.observe(c));
-  // The bar's path pill names the chapter on screen, as Frown's address shows the path.
+  // The address is real (owner 2026-12-23): the path pill and the browser's own address follow the chapter on screen,
+  // and every path is a page (the-browser.html etc. send you to that chapter), so a copied address works.
   const pathPill = root.querySelector('[data-fr-path]');
   const menuLinks = [...root.querySelectorAll('[data-fr-menu] a[data-path]')];
+  const real = /^https?:$/.test(location.protocol);
+  if (location.protocol === 'http:') {              // the lock pill tells the truth: no lock until the site has its certificate
+    const tls = root.querySelector('.fr-pill.is-https');
+    tls?.classList.add('is-http'); tls?.querySelector('svg')?.remove();
+    const word = tls?.querySelector('.fr-pill-word'); if (word) word.textContent = 'http';
+    tls?.setAttribute('title', 'Not secure yet: the certificate is on its way');
+  }
   const showPath = id => {
-    const link = menuLinks.find(a => a.getAttribute('href') === '#' + id);
+    const link = menuLinks.find(a => a.dataset.target === id);
     menuLinks.forEach(a => a.classList.toggle('is-here', a === link));
-    if (!pathPill) return;
-    pathPill.hidden = !link;
-    if (link) pathPill.textContent = '/' + link.dataset.path;
+    const path = link ? '/' + link.dataset.path : '/';
+    if (pathPill) { pathPill.hidden = !link; pathPill.textContent = path; pathPill.href = path; }
+    if (real && location.pathname + location.hash !== path) { try { history.replaceState(null, '', path); } catch (e) {} }
   };
+  const goTo = (id, push) => {
+    const el = id ? document.getElementById(id) : document.getElementById('top');
+    if (!el) return false;
+    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const link = menuLinks.find(a => a.dataset.target === id);
+    if (push && real) { try { history.pushState(null, '', link ? '/' + link.dataset.path : '/'); } catch (e) {} }
+    return true;
+  };
+  const idFor = path => { const l = menuLinks.find(a => '/' + a.dataset.path === path.replace(/\/$/, '')); return l ? l.dataset.target : ''; };
+  root.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="/"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    const path = new URL(a.href).pathname;
+    if (path !== '/' && !idFor(path)) return;
+    e.preventDefault();
+    goTo(idFor(path), true);
+  });
+  addEventListener('popstate', () => goTo(idFor(location.pathname), false));
+  if (/^#fr-/.test(location.hash)) {           // arrived from a chapter page (/the-browser -> /#fr-browser)
+    const id = location.hash.slice(1);
+    requestAnimationFrame(() => { document.getElementById(id)?.scrollIntoView(); showPath(id); });
+  }
+  root.querySelector('[data-fr-back]')?.addEventListener('click', () => history.back());
+  root.querySelector('[data-fr-fwd]')?.addEventListener('click', () => history.forward());
+  root.querySelector('[data-fr-reload]')?.addEventListener('click', () => location.reload());
   const current = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
     dots.forEach((d, i) => d.classList.toggle('is-current', chapters[i] === e.target));
@@ -118,11 +151,6 @@
     if (hidden) { cancelAnimationFrame(frame); frame = 0; clearTimeout(shotTimer); shotTimer = 0; }
     else { schedule(); scheduleShot(); }
   });
-  // The top bar gets its glass once the page has moved.
-  const bar = root.querySelector('[data-fr-bar]');
-  const barState = () => bar?.classList.toggle('is-scrolled', scrollY > 40);
-  addEventListener('scroll', barState, { passive: true });
-  barState();
   // The menu: the chapters and Share. Closes on a choice, Escape or a click elsewhere.
   const menuBtn = root.querySelector('[data-fr-menu-btn]'), menu = root.querySelector('[data-fr-menu]');
   const setMenu = open => { if (!menu) return; menu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); };
@@ -131,8 +159,8 @@
   document.addEventListener('click', e => { if (menu && !menu.hidden && !e.target.closest('.fr-menu-wrap')) setMenu(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
   const share = root.querySelector('[data-fr-share]'), shareLabel = root.querySelector('[data-fr-share-label]');
-  share?.addEventListener('click', async () => {
-    const data = { title: 'Frown', text: 'Bloat makes us frown.', url: 'https://frown.lol/' };
+  const doShare = async () => {
+    const data = { title: 'Frown', text: 'Bloat makes us frown.', url: location.origin.replace(/^file:.*/, 'http://frown.lol') + (pathPill && !pathPill.hidden ? pathPill.textContent : '/') };
     try {
       if (navigator.share) { await navigator.share(data); setMenu(false); return; }
       await navigator.clipboard.writeText(data.url);
@@ -142,7 +170,9 @@
       shareLabel.textContent = 'frown.lol';
     }
     setTimeout(() => { shareLabel.textContent = 'Share this page'; }, 2200);
-  });
+  };
+  share?.addEventListener('click', doShare);
+  root.querySelector('[data-fr-share-quick]')?.addEventListener('click', () => { setMenu(true); doShare(); });
   // CSS animations only run while their section is on screen.
   const live = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('is-live', e.isIntersecting)));
   root.querySelectorAll('[data-fr-live]').forEach(el => live.observe(el));

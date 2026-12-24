@@ -159,41 +159,62 @@ a { color: #ffcf7a; }
 .fr-skip { position: absolute; left: 1rem; top: -4rem; z-index: 9; padding: .6rem 1rem; border-radius: 999px; background: #ffb45c; color: #05070f; font-weight: 750; }
 .fr-skip:focus { top: 1rem; }
 
-/* Top bar: the face, the name, the chapters. */
 /* The top bar is Frown's own (owner 2026-12-23): floating dark "ghost" shapes with a bevel, no full-width strip. The
    face and Frown; the address as Frown's pills (https, the site, the chapter you are in); a menu with the chapters and
    Share. */
-.fr-bar { position: fixed; z-index: 6; inset: 0 0 auto; display: flex; align-items: center; gap: .6rem; padding: .7rem clamp(.7rem, 3vw, 2rem); pointer-events: none; }
-.fr-ghost { pointer-events: auto; display: inline-flex; align-items: center; height: 2.5rem; padding: 0 .55rem; border-radius: 13px;
-  background: rgba(18, 21, 32, .62); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), inset 0 -1px 0 rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .05), 0 8px 24px rgba(0, 0, 0, .35);
-  transition: background .3s ease; }
-.fr-bar.is-scrolled .fr-ghost { background: rgba(14, 16, 26, .82); }
-.fr .fr-brand, .fr .fr-brand:visited { gap: .5rem; padding-right: .8rem; color: #fff; font-weight: 800; font-size: 1.02rem; letter-spacing: -.02em; text-decoration: none; }
-.fr-brand img { width: 24px; height: 24px; }
-.fr .fr-address, .fr .fr-address:visited { flex: 0 1 auto; min-width: 0; gap: .3rem; margin: 0 auto; padding: 0 .4rem; text-decoration: none; }
-.fr-address .fr-pill { display: inline-flex; align-items: center; gap: .3rem; height: 1.6rem; padding: 0 .65rem; border-radius: 999px; font-size: .82rem; font-weight: 750; color: #07101f; white-space: nowrap; }
-.fr-address .fr-pill.is-site { font-weight: 850; }
+.fr-bar { --gh: #050507; --gh-top: #1b1b1e; position: fixed; z-index: 6; inset: 0 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; pointer-events: none; }
+/* A ghost: solid near-black, flat where it meets the screen's top edge, rounded where it floats, flaring out of the
+   edge with concave fillets (the ::before / ::after); light falls from the edge (the bevel) and a thin rim catches it. */
+.fr-ghost { position: relative; pointer-events: auto; display: inline-flex; align-items: center; gap: .3rem; height: 2.6rem; padding: 0 .7rem; border-radius: 0 0 18px 18px;
+  background: linear-gradient(rgba(255, 255, 255, .10), rgba(255, 255, 255, .02) 55%, rgba(255, 255, 255, 0)) var(--gh);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .16), inset 1px 0 0 rgba(255, 255, 255, .06), inset -1px 0 0 rgba(255, 255, 255, .06), 0 6px 16px rgba(0, 0, 0, .4); }
+.fr-ghost::before, .fr-ghost::after { content: ""; position: absolute; top: 0; width: 12px; height: 12px; }
+.fr-ghost::before { right: 100%; background: radial-gradient(circle at 0 100%, transparent 11.5px, var(--gh-top) 12px); }
+.fr-ghost::after { left: 100%; background: radial-gradient(circle at 100% 100%, transparent 11.5px, var(--gh-top) 12px); }
+/* The corner ghosts sit in the screen's corners: flat on the side edge too, flaring down it. */
+.fr-ghost.is-left { border-radius: 0 0 18px 0; padding-left: .8rem; }
+.fr-ghost.is-left::before { right: auto; left: 0; top: 100%; background: radial-gradient(circle at 100% 100%, transparent 11.5px, var(--gh) 12px); }
+.fr-ghost.is-right { border-radius: 0 0 0 18px; padding-right: .7rem; }
+.fr-ghost.is-right::after { left: auto; right: 0; top: 100%; background: radial-gradient(circle at 0 100%, transparent 11.5px, var(--gh) 12px); }
+.fr .fr-brand, .fr .fr-brand:visited { display: inline-flex; align-items: center; gap: .45rem; margin-right: .35rem; color: #fff; font-weight: 800; font-size: .98rem; letter-spacing: -.01em; text-decoration: none; }
+.fr-brand img { width: 22px; height: 22px; }
+.fr-gbtn { display: grid; place-content: center; width: 1.9rem; height: 1.9rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #e8ecfa; cursor: pointer; }
+.fr-gbtn.is-round { background: #1a1b21; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07); }
+.fr-gbtn:hover, .fr-gbtn:focus-visible { background: #2a2c35; color: #fff; }
+.fr-gbtn:disabled { opacity: .4; cursor: default; }
+/* The address: pills straight on the page, no box, a little below the edge, like Frown's. */
+.fr-address { pointer-events: auto; flex: 0 1 auto; display: flex; align-items: center; gap: .35rem; min-width: 0; margin-top: .55rem; }
+.fr-ghost { flex: none; }
+.fr-address .fr-pill.is-site { flex: none; }
+.fr-address .fr-pill, .fr .fr-address a.fr-pill:visited { display: inline-flex; align-items: center; gap: .3rem; height: 1.65rem; padding: 0 .75rem; border-radius: 999px; font-size: .84rem; font-weight: 800; color: #17122b; white-space: nowrap; text-decoration: none; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
 .fr-address .fr-pill.is-path { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.fr-menu-wrap { position: relative; padding: 0 .3rem; }
-.fr-menu-btn { display: grid; place-content: center; gap: 4px; width: 2.1rem; height: 2.1rem; border: 0; border-radius: 9px; background: transparent; cursor: pointer; }
-.fr-menu-btn span { display: block; width: 18px; height: 2px; border-radius: 2px; background: #e8ecfa; transition: transform .2s ease, opacity .2s ease; }
-.fr-menu-btn:hover, .fr-menu-btn:focus-visible { background: rgba(255, 255, 255, .08); }
-.fr-menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.fr-address .fr-caret { margin-left: .1rem; }
+.fr-address .fr-pill.is-http { background: #d9d4e6; }
+@media (max-width: 640px) { .fr-bar .fr-address .fr-pill.is-http .fr-pill-word { display: inline; } }
+.fr-address a.fr-pill:hover { filter: brightness(1.06); }
+.fr-menu-btn { gap: 3px; }
+.fr-menu-btn span { display: block; width: 14px; height: 2px; border-radius: 2px; background: #e8ecfa; transition: transform .2s ease, opacity .2s ease; }
+.fr-menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
 .fr-menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.fr-menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-.fr-menu { position: absolute; right: 0; top: calc(100% + .5rem); min-width: 13rem; display: grid; padding: .4rem; border-radius: 14px;
-  background: rgba(14, 16, 26, .94); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 0 0 1px rgba(255, 255, 255, .06), 0 18px 50px rgba(0, 0, 0, .55); }
+.fr-menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+.fr-menu { position: absolute; right: .4rem; top: calc(100% + .6rem); min-width: 13rem; display: grid; padding: .4rem; border-radius: 14px;
+  background: var(--gh); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 0 0 1px rgba(255, 255, 255, .06), 0 18px 50px rgba(0, 0, 0, .55); }
 .fr-menu[hidden] { display: none; }
 .fr .fr-menu a, .fr .fr-menu a:visited, .fr-share { display: flex; align-items: center; gap: .5rem; padding: .6rem .8rem; border: 0; border-radius: 9px; background: none; color: #dfe6fb; font: 650 .95rem/1.2 inherit; text-align: left; text-decoration: none; cursor: pointer; }
 .fr .fr-menu a:hover, .fr .fr-menu a:focus-visible, .fr-share:hover, .fr-share:focus-visible { background: rgba(255, 255, 255, .08); color: #fff; }
 .fr .fr-menu a.is-here { color: #ffd166; }
 .fr-share { margin-top: .3rem; border-top: 1px solid rgba(255, 255, 255, .08); border-radius: 0 0 9px 9px; color: #ffd166; }
 @media (max-width: 640px) {
-  .fr .fr-brand { padding-right: .55rem; font-size: 0; gap: 0; }
-  .fr-address .fr-pill.is-https { padding: 0 .45rem; font-size: 0; gap: 0; }
-  .fr-address .fr-pill { font-size: .78rem; padding: 0 .55rem; }
+  .fr-bar { gap: .4rem; }
+  .fr-ghost { height: 2.4rem; padding: 0 .5rem; }
+  .fr-ghost.is-left { padding-left: .6rem; }
+  .fr-ghost [data-fr-back], .fr-ghost [data-fr-fwd], .fr-ghost [data-fr-reload], .fr-ghost [data-fr-share-quick] { display: none; }
+  .fr .fr-brand { margin-right: 0; font-size: .92rem; }
+  .fr-address { gap: .25rem; margin-top: .5rem; }
+  .fr-address .fr-pill { height: 1.5rem; padding: 0 .55rem; font-size: .76rem; }
+  .fr-address .fr-pill.is-https .fr-pill-word, .fr-address .fr-caret { display: none; }
+  .fr-address .fr-pill.is-https { padding: 0 .45rem; }
+}
 }
 
 /* The horizon is a sunrise, and the sun is Frown's face. */

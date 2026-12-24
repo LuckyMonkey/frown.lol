@@ -37,3 +37,25 @@ assert not left, f"still linked: {left}"
 out = "<!-- Built by tools/inline.py from page.html: edit page.html and assets/, then rerun. -->\n" + out
 (root / "index.html").write_text(out)
 print(f"index.html {len(out.encode()) / 1024:.0f} KiB")
+
+# Chapter pages (owner 2026-12-23: the bar's address is real). The bar shows /the-browser etc. as you read; each
+# such path is a small page here (GitHub Pages serves /the-browser from the-browser.html) that sends you to that
+# chapter, so a copied or reloaded address lands where it should. Their share card names the chapter.
+import html as _html
+CHAPTER = r'<a href="/([a-z0-9-]+)" data-target="(fr-[a-z0-9-]+)" data-path="[a-z0-9-]+">([^<]+)</a>'
+for path, target, label in re.findall(CHAPTER, page):
+    title = f"{_html.unescape(label)} · Frown"
+    (root / f"{path}.html").write_text(f"""<!DOCTYPE html>
+<!-- Built by tools/inline.py: the address frown.lol/{path} is real, and opens the {_html.unescape(label)} chapter. -->
+<html lang="en"><head><meta charset="utf-8">
+<title>{_html.escape(title)}</title>
+<link rel="canonical" href="http://frown.lol/{path}">
+<meta property="og:type" content="website"><meta property="og:url" content="http://frown.lol/{path}">
+<meta property="og:title" content="{_html.escape(title)}"><meta property="og:site_name" content="frown.lol">
+<meta property="og:description" content="Bloat makes us frown. A small browser for Linux, written in C.">
+<meta property="og:image" content="http://frown.lol/assets/og.jpg?v=4"><meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="refresh" content="0; url=/#{target}">
+<script>location.replace('/#{target}');</script>
+</head><body><a href="/#{target}">{_html.escape(_html.unescape(label))} · frown.lol</a></body></html>
+""")
+    print(f"{path}.html")
