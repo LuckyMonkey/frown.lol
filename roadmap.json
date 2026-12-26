@@ -3,10 +3,10 @@
   "lines": [
     {"name": "Frown", "color": "#ffb45c", "stops": [
       ["A browser in C", "done"], ["Its own look", "done"], ["Ad Drawer", "done"], ["Sign in with Fridge", "done"],
-      ["Runs headless", "done"], ["All in one Frown", "next"]]},
+      ["Runs headless", "done"], ["Cast to your TV", "next"], ["All in one Frown", "next"]]},
     {"name": "V9", "color": "#b79bff", "stops": [
       ["Sealed sandbox", "done"], ["Modern syntax", "done"], ["Maps, patterns, dates", "done"], ["Generators", "done"],
-      ["Async and await", "now"], ["Faster V9", "next"], ["Real pages", "next"], ["All in one Frown", "next"]]},
+      ["Async and await", "done"], ["Faster V9", "now"], ["Real pages", "next"], ["All in one Frown", "next"]]},
     {"name": "F2F", "color": "#5ccfe6", "stops": [
       ["Bookmarks sync", "done"], ["Frown to Frown link", "next"], ["Page objects", "next"], ["Frown Anywhere", "next"],
       ["All in one Frown", "next"]]},
