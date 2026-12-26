@@ -465,6 +465,16 @@ main > section:not(.fr-hero) { content-visibility: auto; contain-intrinsic-size:
 /* The fridge emoji (fridge.run/emoji shim, image mode) */
 .fridge-emoji { height: 1.25em; width: auto; vertical-align: -.28em; }
 
+/* Hero frown lines, typed (assets/site.js): a caret after the text, each new letter pops as it lands. */
+.fr-typed.is-typing::after { content: ""; display: inline-block; width: 0.08em; height: 0.82em; margin-left: 0.06em;
+  vertical-align: -0.04em; background: currentColor; border-radius: 2px; animation: fr-caret 1s steps(1) infinite; }
+.fr-typed .fr-key { display: inline-block; animation: fr-key 160ms cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes fr-caret { 50% { opacity: 0; } }
+@keyframes fr-key { from { transform: translateY(-0.18em) scale(1.25); opacity: 0.2; text-shadow: 0 0 0.4em #ffb45c; }
+  to { transform: none; opacity: 1; text-shadow: none; } }
+.fr-typed { display: inline-block; white-space: nowrap; }
+.fr-typed-probe { position: absolute; visibility: hidden; white-space: nowrap; pointer-events: none; }
+
 </style>
 </head>
 <body>
@@ -515,7 +525,7 @@ main > section:not(.fr-hero) { content-visibility: auto; contain-intrinsic-size:
     <div class="fr-hero-grid">
       <div class="fr-hero-copy">
         <p class="fr-kicker">frown.lol</p>
-        <h1>Bloat makes<br>us frown.</h1>
+        <h1 aria-label="Bloat makes us frown."><span class="fr-typed" data-fr-typed aria-hidden="true" data-words="Bloat makes|Tabs make|Ads make|Tracking makes|Reinventing the wheel makes|Telemetry makes|Heavy browsers make">Bloat makes</span><br><span aria-hidden="true">us frown.</span></h1>
         <p class="fr-intro">A web browser for Linux, written in C. It stays small, keeps ads in a drawer, and grows a JavaScript engine of its own.</p>
         <ul class="fr-hero-apps">
           <li><a href="#fr-browser">The browser</a></li>
@@ -539,6 +549,7 @@ main > section:not(.fr-hero) { content-visibility: auto; contain-intrinsic-size:
         <h2 id="fr-browser-title"><span class="fr-app-name">Light</span> Heavy browsers make us frown.</h2>
         <p class="fr-app-intro">Made for a 4 GB laptop. Your sites are apps on a plate, and the ones you aren't using are put away until you come back.</p>
         <ul class="fr-frownlines" aria-label="What makes us frown">
+          <li><b><em>Reinventing the wheel</em> makes us frown.</b> Your desktop already has tabs: the taskbar, the window list, Alt+Tab. Browsers build a second set inside one window, then split it into processes under a parent. Frown hands tabs back to your desktop, and stops pages you aren't using completely. The one good reason to leave a page running is its music or video: that keeps playing from Frown's media player, ready to hand off to another screen. Being built: every page its own window and its own process.</li>
           <li><b><em>Bloat</em> makes us frown.</b> About half of Chrome's memory with one page open.</li>
           <li><b><em>Ads</em> make us frown.</b> The Ad Drawer blocks them and shows you what it hid.</li>
           <li><b><em>Tracking</em> makes us frown.</b> Tracker lists are blocked; Copy Clean Link strips the tags off a link.</li>
@@ -1154,6 +1165,59 @@ main > section:not(.fr-hero) { content-visibility: auto; contain-intrinsic-size:
     let lastW = innerWidth;
     addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; layers = null; geo = null; paintStill(); if (canvas) paint(performance.now()); }, { passive: true });
   });
+})();
+
+/* The hero types its frown lines (owner 2026-12-25: "have a nice animation like the letters being typed out onto a
+ * keyboard"): backspace the subject, type the next one letter by letter, each letter popping in as it lands. Still for
+ * reduced motion; paused off screen and in a hidden tab. The h1's aria-label keeps one steady headline. */
+(() => {
+  const el = document.querySelector('[data-fr-typed]');
+  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const words = (el.dataset.words || '').split('|').filter(Boolean);
+  if (words.length < 2) return;
+  let i = 0, text = words[0], onScreen = true, timer = 0;
+  el.classList.add('is-typing');
+  const render = (popAt) => {
+    el.textContent = '';
+    for (let k = 0; k < text.length; k++) {
+      const c = document.createElement('span');
+      c.textContent = text[k] === ' ' ? '\u00a0' : text[k];
+      if (k === popAt) c.className = 'fr-key';
+      el.appendChild(c);
+    }
+  };
+  const wait = (ms, fn) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
+  /* Long lines ("Reinventing the wheel makes") type smaller, sized while the line is empty so nothing jumps. */
+  const h1 = el.closest('h1');
+  const fit = (phrase) => {
+    const probe = document.createElement('span');
+    probe.className = 'fr-typed-probe';
+    probe.textContent = phrase.replace(/ /g, '\u00a0') + '\u00a0';
+    h1.appendChild(probe);
+    const under = h1.querySelector('span:not([data-fr-typed]):not(.fr-typed-probe)');
+    const room = Math.min(h1.clientWidth * 0.97, under ? under.getBoundingClientRect().width * 1.25 : Infinity);
+    const scale = Math.min(1, room / Math.max(1, probe.getBoundingClientRect().width));
+    probe.remove();
+    el.style.fontSize = scale < 1 ? scale.toFixed(3) + 'em' : '';
+  };
+  fit(text);
+  addEventListener('resize', () => fit(words[i]), { passive: true });
+  const step = (target, phase) => {
+    if (!onScreen || document.hidden) return wait(400, () => step(target, phase));
+    if (phase === 'erase') {
+      const keep = target.startsWith(text) ? text.length : 0;
+      if (text.length > keep && !target.startsWith(text)) { text = text.slice(0, -1); render(-1); return wait(38, () => step(target, 'erase')); }
+      if (!text) fit(target);
+      return wait(260, () => step(target, 'type'));
+    }
+    if (text.length < target.length) {
+      text = target.slice(0, text.length + 1); render(text.length - 1);
+      return wait(70 + Math.random() * 90, () => step(target, 'type'));
+    }
+    wait(2600, () => { i = (i + 1) % words.length; step(words[i], 'erase'); });
+  };
+  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }).observe(el);
+  wait(2600, () => { i = 1; step(words[1], 'erase'); });
 })();
 
 </script>

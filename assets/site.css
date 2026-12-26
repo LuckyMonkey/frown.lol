@@ -437,3 +437,13 @@ main > section:not(.fr-hero) { content-visibility: auto; contain-intrinsic-size:
 
 /* The fridge emoji (fridge.run/emoji shim, image mode) */
 .fridge-emoji { height: 1.25em; width: auto; vertical-align: -.28em; }
+
+/* Hero frown lines, typed (assets/site.js): a caret after the text, each new letter pops as it lands. */
+.fr-typed.is-typing::after { content: ""; display: inline-block; width: 0.08em; height: 0.82em; margin-left: 0.06em;
+  vertical-align: -0.04em; background: currentColor; border-radius: 2px; animation: fr-caret 1s steps(1) infinite; }
+.fr-typed .fr-key { display: inline-block; animation: fr-key 160ms cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes fr-caret { 50% { opacity: 0; } }
+@keyframes fr-key { from { transform: translateY(-0.18em) scale(1.25); opacity: 0.2; text-shadow: 0 0 0.4em #ffb45c; }
+  to { transform: none; opacity: 1; text-shadow: none; } }
+.fr-typed { display: inline-block; white-space: nowrap; }
+.fr-typed-probe { position: absolute; visibility: hidden; white-space: nowrap; pointer-events: none; }

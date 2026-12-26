@@ -314,3 +314,56 @@
     addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; layers = null; geo = null; paintStill(); if (canvas) paint(performance.now()); }, { passive: true });
   });
 })();
+
+/* The hero types its frown lines (owner 2026-12-25: "have a nice animation like the letters being typed out onto a
+ * keyboard"): backspace the subject, type the next one letter by letter, each letter popping in as it lands. Still for
+ * reduced motion; paused off screen and in a hidden tab. The h1's aria-label keeps one steady headline. */
+(() => {
+  const el = document.querySelector('[data-fr-typed]');
+  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const words = (el.dataset.words || '').split('|').filter(Boolean);
+  if (words.length < 2) return;
+  let i = 0, text = words[0], onScreen = true, timer = 0;
+  el.classList.add('is-typing');
+  const render = (popAt) => {
+    el.textContent = '';
+    for (let k = 0; k < text.length; k++) {
+      const c = document.createElement('span');
+      c.textContent = text[k] === ' ' ? '\u00a0' : text[k];
+      if (k === popAt) c.className = 'fr-key';
+      el.appendChild(c);
+    }
+  };
+  const wait = (ms, fn) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
+  /* Long lines ("Reinventing the wheel makes") type smaller, sized while the line is empty so nothing jumps. */
+  const h1 = el.closest('h1');
+  const fit = (phrase) => {
+    const probe = document.createElement('span');
+    probe.className = 'fr-typed-probe';
+    probe.textContent = phrase.replace(/ /g, '\u00a0') + '\u00a0';
+    h1.appendChild(probe);
+    const under = h1.querySelector('span:not([data-fr-typed]):not(.fr-typed-probe)');
+    const room = Math.min(h1.clientWidth * 0.97, under ? under.getBoundingClientRect().width * 1.25 : Infinity);
+    const scale = Math.min(1, room / Math.max(1, probe.getBoundingClientRect().width));
+    probe.remove();
+    el.style.fontSize = scale < 1 ? scale.toFixed(3) + 'em' : '';
+  };
+  fit(text);
+  addEventListener('resize', () => fit(words[i]), { passive: true });
+  const step = (target, phase) => {
+    if (!onScreen || document.hidden) return wait(400, () => step(target, phase));
+    if (phase === 'erase') {
+      const keep = target.startsWith(text) ? text.length : 0;
+      if (text.length > keep && !target.startsWith(text)) { text = text.slice(0, -1); render(-1); return wait(38, () => step(target, 'erase')); }
+      if (!text) fit(target);
+      return wait(260, () => step(target, 'type'));
+    }
+    if (text.length < target.length) {
+      text = target.slice(0, text.length + 1); render(text.length - 1);
+      return wait(70 + Math.random() * 90, () => step(target, 'type'));
+    }
+    wait(2600, () => { i = (i + 1) % words.length; step(words[i], 'erase'); });
+  };
+  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }).observe(el);
+  wait(2600, () => { i = 1; step(words[1], 'erase'); });
+})();
